@@ -125,6 +125,12 @@ body.dark-mode .region-cn b,body.dark-mode .region-en b{color:#fb7185;}
 .warn-icon{width:46px;height:46px;border-radius:50%;background:#fef3c7;color:#d97706;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;margin:2px auto 12px;}
 body.dark-mode .warn-icon{background:rgba(245,158,11,.16);color:#fbbf24;}
 body.modal-open{overflow:hidden;}
+/* iOS 签名提示框 */
+.modal-box.ios-warn .modal-title{text-align:center;padding-right:0;}
+.ios-warn-text{font-size:13.5px;line-height:1.9;color:#334155;text-align:left;margin:4px 0 2px;transition:color .35s ease;}
+body.dark-mode .ios-warn-text{color:#e2e8f0;}
+.ios-warn-line{margin-bottom:8px;}
+.ios-warn-line:last-child{margin-bottom:0;}
 
 /* 支持我们：与启动器 view-support 一致（居中文字 + 下划线链接） */
 .support-wrap{max-width:560px;margin:0 auto 140px;padding:40px 20px 20px;display:flex;flex-direction:column;align-items:center;}
@@ -356,7 +362,7 @@ nav a{font-size:12px;padding:5px 6px;}
 </div>
 <div class="platform-name">iOS</div>
 <div class="platform-desc" data-zh="适用于 iPhone 与 iPad" data-en="For iPhone and iPad">适用于 iPhone 与 iPad</div>
-<button class="platform-btn developing" onclick="openDownload('ios')" data-zh="研发中" data-en="Coming Soon">研发中</button>
+<button class="platform-btn available" onclick="openDownload('ios')" data-zh="立即下载" data-en="Download">立即下载</button>
 </div>
 
 <div class="platform-card">
@@ -483,6 +489,22 @@ nav a{font-size:12px;padding:5px 6px;}
 </div>
 </div>
 
+<div class="modal-mask" id="iosWarnModal" onclick="maskClose(event,'iosWarnModal')">
+<div class="modal-box ios-warn">
+<button class="modal-x" onclick="closeModal('iosWarnModal')" aria-label="close">&times;</button>
+<div class="warn-icon">!</div>
+<div class="modal-title" data-zh="iOS 端使用须知" data-en="iOS notice">iOS 端使用须知</div>
+<div class="ios-warn-text">
+<div class="ios-warn-line" data-zh="此苹果端启动器非软件，需要签名软件进行签名才可以下载。" data-en="This iOS launcher is not an installable app; it must be signed with a signing tool before it can be downloaded.">此苹果端启动器非软件，需要签名软件进行签名才可以下载。</div>
+<div class="ios-warn-line" data-zh="如果签名软件掉签，请在文件里将启动器文件进行备份，如果删除无法恢复。" data-en="If the signing service's certificate is revoked, please back up the launcher file in Files; deleted files cannot be recovered.">如果签名软件掉签，请在文件里将启动器文件进行备份，如果删除无法恢复。</div>
+<div class="ios-warn-line" data-zh="且现在仅支持26.3，且极大部分模组及光影可能无法生效，请等待后续更新。" data-en="Currently only 26.3 is supported, and most mods and shaders may not work. Please wait for future updates.">且现在仅支持26.3，且极大部分模组及光影可能无法生效，请等待后续更新。</div>
+</div>
+<div class="modal-foot">
+<button class="btn-primary" id="iosWarnOkBtn" disabled onclick="confirmIosWarn()">确定</button>
+</div>
+</div>
+</div>
+
 <div class="modal-mask" id="supportGate" onclick="maskClose(event,'supportGate')">
 <div class="modal-box gate">
 <button class="modal-x" onclick="closeModal('supportGate')" aria-label="close">&times;</button>
@@ -525,12 +547,19 @@ const GH_PROXY = 'https://gh-proxy.com/';
 const GH_REPO  = 'LTXxiaoyu/xiaoyu.github.io';
 /* 先给一份兜底列表；页面加载后会按 GitHub Release 实际发布的版本重建 */
 const STATIC_VERSIONS = {
-    'v2.0.2':  { tag: 'v2.0.2',  asset: 'XYCL.apk', page: 'https://github.com/LTXxiaoyu/xiaoyu.github.io/releases/tag/v2.0.2' },
-    'v2.0.0':  { tag: 'v2.0.0',  asset: 'XYLauncher.apk', page: 'https://github.com/LTXxiaoyu/xiaoyu.github.io/releases/tag/v2.0.0' },
-    'v1.14.0': { tag: 'V1.14.0', asset: 'XYCL.apk', page: 'https://github.com/LTXxiaoyu/xiaoyu.github.io/releases/tag/V1.14.0' }
+    android: {
+        'v2.0.2':  { tag: 'v2.0.2',  asset: 'XYLauncher.apk', size: 239867067, page: 'https://github.com/LTXxiaoyu/xiaoyu.github.io/releases/tag/v2.0.2' },
+        'v2.0.0':  { tag: 'v2.0.0',  asset: 'XYLauncher.apk', page: 'https://github.com/LTXxiaoyu/xiaoyu.github.io/releases/tag/v2.0.0' },
+        'v1.14.0': { tag: 'V1.14.0', asset: 'XYCL.apk', page: 'https://github.com/LTXxiaoyu/xiaoyu.github.io/releases/tag/V1.14.0' }
+    },
+    ios: {
+        'v0.00.12': { tag: 'v0.00.12', asset: 'XYCL.-iOS-V0.00.12-XYCL.-.ipa', size: 91282146, page: 'https://github.com/LTXxiaoyu/xiaoyu.github.io/releases/tag/v0.00.12' }
+    }
 };
+let ALL_VERSIONS = STATIC_VERSIONS;
 let VERSIONS = {};
 let LATEST_VERSION = 'v2.0.2';
+let selectedPlatform = 'android';
 let versionsLoaded = false;
 
 function verNum(tag) {
@@ -559,21 +588,40 @@ function renderVersionItems() {
             verText(VERSIONS[t].tag, t === LATEST_VERSION) + '</div>';
     }).join('');
 }
-function buildVersions(map) {
+function applyPlatformVersions(platform) {
+    selectedPlatform = platform || selectedPlatform;
+    const map = (ALL_VERSIONS && ALL_VERSIONS[selectedPlatform]) || {};
     const tags = Object.keys(map).sort(function(a, b) { return verCmp(b, a); });
-    if (!tags.length) return false;
     VERSIONS = {};
-    tags.forEach(function(t) { VERSIONS[t] = { tag: map[t].tag, asset: map[t].asset, size: map[t].size || 0, page: map[t].page || ('https://github.com/' + GH_REPO + '/releases/tag/' + map[t].tag) }; });
-    LATEST_VERSION = tags[0];
-    renderVersionItems();
+    tags.forEach(function(t) {
+        VERSIONS[t] = {
+            tag: map[t].tag,
+            asset: map[t].asset,
+            size: map[t].size || 0,
+            page: map[t].page || ('https://github.com/' + GH_REPO + '/releases/tag/' + map[t].tag)
+        };
+    });
+    LATEST_VERSION = tags[0] || '';
     if (!VERSIONS[selectedVersion]) selectedVersion = LATEST_VERSION;
+    renderVersionItems();
     refreshVersionLabel();
     updateDlState();
-    return true;
+}
+function buildAllVersions(map) {
+    if (!map) return;
+    const merged = {
+        android: Object.assign({}, STATIC_VERSIONS.android, map.android || {}),
+        ios: Object.assign({}, STATIC_VERSIONS.ios, map.ios || {})
+    };
+    if (!Object.keys(merged.android).length && !Object.keys(merged.ios).length) return;
+    ALL_VERSIONS = merged;
+    applyPlatformVersions(selectedPlatform);
 }
 /* 按仓库实际发布情况填充版本下拉（失败就用兜底列表，不影响使用） */
 function loadVersions() {
-    buildVersions(readCachedVersions() || STATIC_VERSIONS);
+    const cached = readCachedVersions();
+    ALL_VERSIONS = cached || STATIC_VERSIONS;
+    applyPlatformVersions('android');
     if (versionsLoaded) return;
     const bases = [GH_PROXY, 'https://ghfast.top/', ''];
     let bi = 0;
@@ -589,19 +637,27 @@ function loadVersions() {
                 let arr;
                 try { arr = JSON.parse(xhr.responseText); } catch (err) { return tryNext(); }
                 if (!Array.isArray(arr)) return tryNext();
-                const map = {};
+                const map = { android: {}, ios: {} };
                 arr.forEach(function(rel) {
                     if (!rel || rel.draft || rel.prerelease || !rel.tag_name) return;
-                    const kids = (rel.assets || []).filter(function(a) { return /\.apk$/i.test(a.name || ''); });
-                    // 同一版有两个 apk 时优先 XYCL.apk（新文件名，手机不会和旧文件撞名），否则用第一个
-                    const apk = kids.filter(function(a) { return /^XYCL\.apk$/i.test(a.name); })[0] || kids[0];
-                    if (!apk) return;
-                    map[rel.tag_name] = { tag: rel.tag_name, asset: apk.name, size: apk.size || 0, page: rel.html_url || '' };
+                    const assets = rel.assets || [];
+                    const apkKids = assets.filter(function(a) { return /\.apk$/i.test(a.name || ''); });
+                    // 同一版有多个 apk 时优先 XYCL.apk（新文件名，手机不会和旧文件撞名），否则用第一个
+                    const apk = apkKids.filter(function(a) { return /^XYCL\.apk$/i.test(a.name); })[0] || apkKids[0];
+                    if (apk) {
+                        map.android[rel.tag_name] = { tag: rel.tag_name, asset: apk.name, size: apk.size || 0, page: rel.html_url || '' };
+                    }
+                    const ipaKids = assets.filter(function(a) { return /\.ipa$/i.test(a.name || ''); });
+                    if (ipaKids.length) {
+                        // 优先 XyCL 命名的 IPA，否则用第一个
+                        const ipa = ipaKids.filter(function(a) { return /^XYCL\./i.test(a.name || ''); })[0] || ipaKids[0];
+                        map.ios[rel.tag_name] = { tag: rel.tag_name, asset: ipa.name, size: ipa.size || 0, page: rel.html_url || '' };
+                    }
                 });
-                if (!Object.keys(map).length) return tryNext();
+                if (!Object.keys(map.android).length && !Object.keys(map.ios).length) return tryNext();
                 versionsLoaded = true;
-                saveCachedVersions(map);
-                buildVersions(map);
+                buildAllVersions(map);
+                saveCachedVersions(ALL_VERSIONS);
             };
             xhr.onerror = xhr.ontimeout = function() { tryNext(); };
             xhr.send();
@@ -614,11 +670,25 @@ function readCachedVersions() {
         const raw = localStorage.getItem('xySiteVersions');
         if (!raw) return null;
         const obj = JSON.parse(raw);
-        return (obj && obj.map && Object.keys(obj.map).length) ? obj.map : null;
+        if (!obj) return null;
+        if (obj.android || obj.ios) {
+            const android = (obj.android && Object.keys(obj.android).length) ? obj.android : null;
+            const ios = (obj.ios && Object.keys(obj.ios).length) ? obj.ios : null;
+            if (android || ios) {
+                return { android: android || STATIC_VERSIONS.android, ios: ios || STATIC_VERSIONS.ios };
+            }
+        }
+        if (obj.map && Object.keys(obj.map).length) {
+            return { android: obj.map, ios: STATIC_VERSIONS.ios };
+        }
+        return null;
     } catch (err) { return null; }
 }
-function saveCachedVersions(map) {
-    try { localStorage.setItem('xySiteVersions', JSON.stringify({ t: Date.now(), map: map })); } catch (err) {}
+function saveCachedVersions(all) {
+    try {
+        const data = (all && all.android) ? all : { android: (all || {}), ios: STATIC_VERSIONS.ios };
+        localStorage.setItem('xySiteVersions', JSON.stringify({ t: Date.now(), android: data.android || {}, ios: data.ios || {} }));
+    } catch (err) {}
 }
 const AFDIAN_URL = 'https://afdian.com/a/xylauncher';
 
@@ -731,6 +801,7 @@ function changeLanguage(lang) {
     renderVersionItems();
     refreshVersionLabel();
     refreshRouteLabel();
+    updateIosWarnButton();
 }
 
 function refreshVersionLabel() {
@@ -749,6 +820,11 @@ function openModal(id) {
 }
 
 function closeModal(id) {
+    if (id === 'iosWarnModal') {
+        if (iosWarnTimer) { clearInterval(iosWarnTimer); iosWarnTimer = null; }
+        iosWarnRemain = 0;
+        updateIosWarnButton();
+    }
     document.getElementById(id).classList.remove('open');
     if (!document.querySelector('.modal-mask.open')) document.body.classList.remove('modal-open');
     document.querySelectorAll('.select-dropdown').forEach(el => el.classList.remove('open'));
@@ -771,13 +847,13 @@ document.addEventListener('keydown', function(e) {
 const PLATFORM_NAME = { ios: 'iOS', windows: 'Windows', macos: 'macOS', linux: 'Linux' };
 
 function openDownload(platform) {
-    if (platform === 'android') {
-        playSound('click.mp4');
+    if (platform === 'android' || platform === 'ios') {
+        selectedPlatform = platform;
+        applyPlatformVersions(platform);
         resetDlChoices();
         openModal('dlModal');
         return;
     }
-    playSound('error.mp4');
     const name = PLATFORM_NAME[platform] || platform;
     document.getElementById('warnTitle').textContent = name + ' · ' + T('warnTitle');
     document.getElementById('warnText').textContent = (currentLang === 'zh')
@@ -864,7 +940,6 @@ function resetDlChoices() {
 function selectRoute(route) {
     selectedRoute = route;
     refreshRouteLabel();
-    playSound('click.mp4');
     updateDlState();
     document.querySelectorAll('.select-dropdown').forEach(el => el.classList.remove('open'));
     document.querySelectorAll('.select-box').forEach(el => el.classList.remove('open'));
@@ -883,12 +958,10 @@ const REGION_TEXT = {
 
 function confirmDownload() {
     if (!selectedVersion) {
-        playSound('error.mp4');
         showToast(currentLang === 'zh' ? '请先选择要下载的版本' : 'Please choose a version first', 'warning');
         return;
     }
     if (!selectedRoute) {
-        playSound('error.mp4');
         showToast(currentLang === 'zh' ? '请先选择下载地区' : 'Please choose a download region first', 'warning');
         return;
     }
@@ -977,28 +1050,73 @@ function xyReleasePage() {
     return (v && v.page) || ('https://github.com/' + GH_REPO + '/releases');
 }
 
+function beginDownload(v, url) {
+    const zh = currentLang === 'zh';
+    if (!url) {
+        showToast(zh ? '下载地址获取失败，请刷新页面重试' : 'Failed to build the download link, please reload', 'warning');
+        return;
+    }
+    playSound('click.mp4');
+    const label = selectedPlatform === 'ios' ? (zh ? '苹果端' : 'iOS') : (zh ? '安卓端' : 'Android');
+    showToast(zh ? ('正在下载' + label) : ('Downloading ' + label), 'complete');
+    xyTriggerDownload(url, v.asset, v.size);
+}
+
 function startRegionDownload() {
     const v = VERSIONS[selectedVersion] || VERSIONS[LATEST_VERSION];
     if (!v) { closeRegionModal(); return; }
     const url = downloadUrl(selectedVersion, selectedRoute);
     closeModal('dlRegionModal');
-    playSound('click.mp4');
-    if (!url) {
-        showToast(currentLang === 'zh' ? '下载地址获取失败，请刷新页面重试' : 'Failed to build the download link, please reload', 'warning');
+    if (selectedPlatform === 'ios') {
+        openIosWarnModal();
         return;
     }
-    showToast(T('downloaded') + verDisp(v.tag) + ' ...', 'complete');
-    xyTriggerDownload(url, v.asset, v.size);
+    beginDownload(v, url);
+}
+
+let iosWarnTimer = null;
+let iosWarnDeadline = 0;
+let iosWarnRemain = 0;
+function updateIosWarnButton() {
+    const btn = document.getElementById('iosWarnOkBtn');
+    if (!btn) return;
+    const zh = currentLang === 'zh';
+    if (iosWarnRemain > 0) {
+        btn.disabled = true;
+        btn.textContent = (zh ? '确定（' : 'OK (') + iosWarnRemain + (zh ? '）' : ')');
+    } else {
+        btn.disabled = false;
+        btn.textContent = zh ? '确定' : 'OK';
+    }
+}
+function openIosWarnModal() {
+    if (iosWarnTimer) { clearInterval(iosWarnTimer); iosWarnTimer = null; }
+    iosWarnDeadline = Date.now() + 10000;
+    iosWarnRemain = 10;
+    updateIosWarnButton();
+    openModal('iosWarnModal');
+    iosWarnTimer = setInterval(function() {
+        const left = Math.max(0, Math.ceil((iosWarnDeadline - Date.now()) / 1000));
+        iosWarnRemain = left;
+        if (left <= 0 && iosWarnTimer) { clearInterval(iosWarnTimer); iosWarnTimer = null; }
+        updateIosWarnButton();
+    }, 200);
+}
+function confirmIosWarn() {
+    if (iosWarnRemain > 0) return;
+    const v = VERSIONS[selectedVersion] || VERSIONS[LATEST_VERSION];
+    if (!v) { closeModal('iosWarnModal'); return; }
+    const url = downloadUrl(selectedVersion, selectedRoute);
+    closeModal('iosWarnModal');
+    beginDownload(v, url);
 }
 
 /* ---------------- 反馈：复制账号 ---------------- */
 function copyId(id) {
     const done = function() {
-        playSound('click.mp4');
         showToast(T('copying') + id, 'complete');
     };
     const fail = function() {
-        playSound('error.mp4');
         showToast(T('copyFail'), 'warning');
     };
     try {
@@ -1043,11 +1161,9 @@ function maybeShowSupportGate() {
 function confirmSupportGate() {
     try { localStorage.setItem(SUPPORT_AGREED_KEY, '1'); } catch (e) {}
     closeModal('supportGate');
-    playSound('click.mp4');
 }
 
 function openAfdian() {
-    playSound('click.mp4');
     try { window.open(AFDIAN_URL, '_blank'); } catch (e) {}
 }
 
