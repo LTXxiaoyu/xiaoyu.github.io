@@ -1,0 +1,27 @@
+XYCL Launcher (iOS)
+Copyright (C) LTXxiaoyu and XYCL contributors.
+
+This product is a modified fork of NCLR (Native Craft Launcher),
+Copyright (C) ZRXMAXLNX & 可心 (https://github.com/NativeCraftLauncherRust/NCLR),
+and is licensed under the GNU Lesser General Public License v3.0 or later.
+
+XYCL Launcher uses the NCLR iOS adapter/engine integration and the Horizon
+engine (https://github.com/NativeCraftLauncherRust/Horizon). The launcher
+shell, web UI, networking overlay, and launcher features are developed by
+the XYCL project. Modifications include the XYCL launcher shell and UI,
+Minecraft content download routes, Horizon configuration, keymap bridge,
+touch controls, logging, and Android-style launch overlay.
+
+Corresponding source: https://github.com/LTXxiaoyu/xycl-nclr
+Upstream source: https://github.com/NativeCraftLauncherRust/NCLR
+License text: LICENSE (GNU Lesser General Public License v3.0)
+
+This program is free software: you can redistribute it and/or modify it
+under the terms of the GNU Lesser General Public License as published by
+the Free Software Foundation, either version 3 of the License, or (at your
+option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License
+for more details.
