@@ -999,7 +999,7 @@ function switchTab(event, tabId) {
         });
     }
     if (tabId === 'support') maybeShowSupportGate();
-    if (tabId === 'feedback') loadFeedbackWall();
+    if (tabId === 'feedback') loadFeedbackWall(true);
 }
 
 function toggleDropdown(event, id) {
@@ -1552,6 +1552,10 @@ function loadFeedbackWall(force) {
         }
     }).finally(function () { xyFeedbackLoading = false; });
 }
+setInterval(function () {
+    var tab = document.getElementById('feedback');
+    if (tab && tab.classList.contains('active') && !document.hidden) loadFeedbackWall(true);
+}, 30000);
 function fbCompressImage(file) {
     return new Promise(function (resolve, reject) {
         var url = URL.createObjectURL(file);
