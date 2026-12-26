@@ -177,6 +177,61 @@ body.dark-mode .ch-id{color:#f0f0f0;}
 .feedback-tip{font-size:12px;color:#a8b3bf;text-align:center;margin-top:18px;line-height:1.7;transition:color .35s ease;}
 body.dark-mode .feedback-tip{color:#6b6b6b;}
 
+/* ---------------- 在线反馈墙 ---------------- */
+.fb-online{max-width:820px;margin:28px auto 0;}
+.fb-online .fb-section-title{font-size:18px;font-weight:700;color:#222;margin-bottom:6px;transition:color .35s ease;}
+body.dark-mode .fb-online .fb-section-title{color:#fff;}
+.fb-online .fb-note{font-size:12px;color:#8794a3;line-height:1.6;margin-bottom:12px;transition:color .35s ease;}
+body.dark-mode .fb-online .fb-note{color:#8b98a8;}
+.fb-card{background:#f9fbfd;border:1px solid #e6eef7;border-radius:14px;padding:16px;transition:background-color .35s ease,border-color .35s ease;}
+body.dark-mode .fb-card{background:#1b1b1b;border-color:#333;}
+.fb-field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+.fb-label{font-size:13px;font-weight:600;color:#334155;}
+body.dark-mode .fb-label{color:#e5e7eb;}
+.fb-input,.fb-textarea{width:100%;border:1px solid #d7e2ee;border-radius:9px;background:#fff;color:#1f2937;font-size:14px;padding:10px 12px;outline:none;transition:border-color .2s,background-color .35s ease,color .35s ease;font-family:inherit;}
+.fb-textarea{min-height:110px;resize:vertical;line-height:1.6;}
+body.dark-mode .fb-input,body.dark-mode .fb-textarea{background:#252525;border-color:#444;color:#eee;}
+.fb-input:focus,.fb-textarea:focus{border-color:#2b9bff;}
+.fb-file-row{display:flex;flex-direction:column;gap:6px;}
+.fb-file-input{font-size:13px;color:#475569;max-width:100%;}
+body.dark-mode .fb-file-input{color:#cbd5e1;}
+.fb-hint{font-size:12px;color:#8794a3;line-height:1.6;}
+body.dark-mode .fb-hint{color:#8b98a8;}
+.fb-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.fb-btn{border:none;border-radius:9px;padding:10px 20px;font-size:14px;font-weight:700;cursor:pointer;background:#2b9bff;color:#fff;transition:opacity .2s,transform .12s;}
+.fb-btn:hover{opacity:.9;}
+.fb-btn:active{transform:scale(.97);}
+.fb-btn[disabled]{opacity:.5;cursor:default;}
+.fb-btn.ghost{background:#e8f2fc;color:#2563eb;font-weight:600;padding:7px 14px;font-size:13px;}
+body.dark-mode .fb-btn.ghost{background:#262626;color:#7cc4ff;}
+.fb-form-msg{font-size:12px;color:#8794a3;line-height:1.6;}
+.fb-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 10px;}
+.fb-list-head .fb-section-title{margin:0;}
+.fb-list{display:flex;flex-direction:column;gap:12px;}
+.fb-item{background:#f9fbfd;border:1px solid #e6eef7;border-radius:14px;padding:16px;transition:background-color .35s ease,border-color .35s ease;}
+body.dark-mode .fb-item{background:#1b1b1b;border-color:#333;}
+.fb-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.fb-item-title{font-size:15px;font-weight:700;color:#1f2937;line-height:1.4;word-break:break-word;}
+body.dark-mode .fb-item-title{color:#fff;}
+.fb-item-meta{font-size:11px;color:#94a3b8;white-space:nowrap;flex-shrink:0;padding-top:2px;}
+.fb-item-content{font-size:14px;line-height:1.7;color:#475569;white-space:pre-wrap;word-break:break-word;}
+body.dark-mode .fb-item-content{color:#cfcfcf;}
+.fb-attachments{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;}
+.fb-thumb-wrap{display:block;border-radius:9px;overflow:hidden;border:1px solid #d7e2ee;background:#fff;line-height:0;}
+body.dark-mode .fb-thumb-wrap{border-color:#3a3a3a;background:#252525;}
+.fb-thumb{display:block;width:96px;height:96px;object-fit:cover;}
+.fb-log-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#2563eb;text-decoration:none;background:#eef6ff;border:1px solid #d7e8ff;border-radius:8px;padding:6px 9px;word-break:break-all;}
+body.dark-mode .fb-log-link{color:#7cc4ff;background:#1f2a37;border-color:#2d4057;}
+.fb-reply{margin-top:12px;padding:10px 12px;border-left:3px solid #2b9bff;background:#eef6ff;border-radius:0 10px 10px 0;}
+body.dark-mode .fb-reply{background:#1a2430;}
+.fb-reply-head{font-size:12px;font-weight:700;color:#2563eb;margin-bottom:4px;}
+body.dark-mode .fb-reply-head{color:#7cc4ff;}
+.fb-reply-body{font-size:13px;line-height:1.65;color:#334155;white-space:pre-wrap;word-break:break-word;}
+body.dark-mode .fb-reply-body{color:#d1d5db;}
+.fb-empty{text-align:center;font-size:13px;color:#94a3b8;padding:22px 10px;border:1px dashed #d7e2ee;border-radius:12px;}
+body.dark-mode .fb-empty{border-color:#3a3a3a;color:#8b98a8;}
+@media (max-width:640px){.fb-item-head{flex-direction:column;gap:4px;}.fb-item-meta{padding-top:0;}}
+
 #toast-container{position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none;}
 
 /* 下载提示条（页面内下载，不跳走） */
@@ -424,6 +479,46 @@ nav a{font-size:12px;padding:5px 6px;}
 
 </div>
 <div class="feedback-tip" data-zh="反馈时请说明手机型号、安卓版本，以及遇到的问题（有截图或日志更好）。" data-en="Please include your phone model, Android version and what happened (screenshots or logs help a lot).">反馈时请说明手机型号、安卓版本，以及遇到的问题（有截图或日志更好）。</div>
+
+<div class="fb-online" id="fbOnline">
+  <div class="fb-section-title" data-zh="在线反馈" data-en="Online Feedback">在线反馈</div>
+  <div class="fb-note" data-zh="提交后会公开展示，作者的回复会显示在下面。请勿填写隐私信息。" data-en="Your feedback will be shown publicly, and the author's reply will appear below it. Please do not include private information.">提交后会公开展示，作者的回复会显示在下面。请勿填写隐私信息。</div>
+  <div class="fb-card">
+    <div class="fb-field">
+      <label class="fb-label" for="fbTitle" data-zh="问题标题" data-en="Title">问题标题</label>
+      <input class="fb-input" id="fbTitle" maxlength="80" data-zh-ph="简单描述你的问题" data-en-ph="Briefly describe your issue">
+    </div>
+    <div class="fb-field">
+      <label class="fb-label" for="fbContent" data-zh="问题内容" data-en="Details">问题内容</label>
+      <textarea class="fb-textarea" id="fbContent" maxlength="5000" data-zh-ph="请说明手机型号、安卓版本、启动器版本以及遇到的问题（越详细越好）" data-en-ph="Please describe your phone model, Android version, launcher version and the issue (the more details the better)"></textarea>
+    </div>
+    <div class="fb-field">
+      <label class="fb-label" for="fbContact" data-zh="联系方式（可选，不会公开）" data-en="Contact (optional, not public)">联系方式（可选，不会公开）</label>
+      <input class="fb-input" id="fbContact" maxlength="120" data-zh-ph="例如 QQ / 微信 / 邮箱" data-en-ph="e.g. email">
+    </div>
+    <div class="fb-field fb-file-row">
+      <label class="fb-label" data-zh="图片（可选）" data-en="Images (optional)">图片（可选）</label>
+      <input class="fb-file-input" id="fbImageInput" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      <div class="fb-hint" data-zh="最多 2 张，jpg / png / webp，单张不能超过 1.5MB（会自动压缩）" data-en="Up to 2 images, jpg / png / webp, max 1.5MB each (auto-compressed)">最多 2 张，jpg / png / webp，单张不能超过 1.5MB（会自动压缩）</div>
+    </div>
+    <div class="fb-field fb-file-row">
+      <label class="fb-label" data-zh="日志文件（可选）" data-en="Log file (optional)">日志文件（可选）</label>
+      <input class="fb-file-input" id="fbLogInput" type="file" accept=".txt,.log,.zip,text/plain,application/zip">
+      <div class="fb-hint" data-zh="最多 1 个，txt / log / zip，不能超过 1.5MB" data-en="Up to 1 file, txt / log / zip, max 1.5MB">最多 1 个，txt / log / zip，不能超过 1.5MB</div>
+    </div>
+    <input id="fbWebsite" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true">
+    <div class="fb-actions">
+      <button class="fb-btn" id="fbSubmitBtn" onclick="submitFeedback()" data-zh="提交反馈" data-en="Submit">提交反馈</button>
+      <span class="fb-form-msg" id="fbFormMsg"></span>
+    </div>
+  </div>
+
+  <div class="fb-list-head">
+    <div class="fb-section-title" data-zh="反馈列表" data-en="Feedback List">反馈列表</div>
+    <button class="fb-btn ghost" onclick="loadFeedbackWall(true)" data-zh="刷新" data-en="Refresh">刷新</button>
+  </div>
+  <div class="fb-list" id="fbList"><div class="fb-empty">加载中…</div></div>
+</div>
 </div>
 </div>
 
@@ -904,6 +999,7 @@ function switchTab(event, tabId) {
         });
     }
     if (tabId === 'support') maybeShowSupportGate();
+    if (tabId === 'feedback') loadFeedbackWall();
 }
 
 function toggleDropdown(event, id) {
@@ -969,11 +1065,15 @@ function changeLanguage(lang) {
     document.querySelectorAll('[data-zh]').forEach(el => {
         el.textContent = (lang === 'zh') ? el.getAttribute('data-zh') : el.getAttribute('data-en');
     });
+    document.querySelectorAll('[data-zh-ph]').forEach(el => {
+        el.placeholder = (lang === 'zh') ? el.getAttribute('data-zh-ph') : el.getAttribute('data-en-ph');
+    });
     applyTheme();
     renderVersionItems();
     refreshVersionLabel();
     refreshRouteLabel();
     updateIosWarnButton();
+    if (typeof renderFeedbackList === 'function') renderFeedbackList();
 }
 
 function refreshVersionLabel() {
@@ -1369,6 +1469,184 @@ function showToast(message, type) {
 
 
 /* ---------------- 初始化 ---------------- */
+/* ---------------- 在线反馈墙 ---------------- */
+const FEEDBACK_API = 'https://xycl-feedback.xyu071852.workers.dev';
+let xyFeedbackItems = [];
+let xyFeedbackLoaded = false;
+let xyFeedbackLoading = false;
+let xyFeedbackError = '';
+function fbT(zh, en) { return currentLang === 'zh' ? zh : en; }
+function fbEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+}
+function fbTime(ts) {
+    try {
+        return new Date(ts).toLocaleString(currentLang === 'zh' ? 'zh-CN' : 'en-US', { hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return ''; }
+}
+function fbAttHtml(atts) {
+    if (!atts || !atts.length) return '';
+    var html = '<div class="fb-attachments">';
+    atts.forEach(function (a) {
+        var url = FEEDBACK_API + '/api/attachment/' + encodeURIComponent(a.id);
+        if (a.kind === 'image') {
+            html += '<a class="fb-thumb-wrap" href="' + url + '" target="_blank" rel="noopener"><img class="fb-thumb" loading="lazy" src="' + url + '" alt="' + fbEsc(a.filename || 'image') + '"></a>';
+        } else {
+            var kb = a.size ? ' (' + Math.max(1, Math.round(a.size / 1024)) + ' KB)' : '';
+            html += '<a class="fb-log-link" href="' + url + '" target="_blank" rel="noopener" download="' + fbEsc(a.filename || 'log') + '">📄 ' + fbEsc(a.filename || 'log') + kb + '</a>';
+        }
+    });
+    return html + '</div>';
+}
+function fbRenderItem(item) {
+    var html = '<div class="fb-item">';
+    html += '<div class="fb-item-head"><div class="fb-item-title">' + fbEsc(item.title) + '</div><div class="fb-item-meta">' + fbEsc(fbTime(item.createdAt)) + '</div></div>';
+    html += '<div class="fb-item-content">' + fbEsc(item.content) + '</div>';
+    html += fbAttHtml(item.attachments);
+    (item.replies || []).forEach(function (r) {
+        var who = (r.author === 'admin') ? fbT('作者回复', 'Admin reply') : fbEsc(r.author);
+        html += '<div class="fb-reply"><div class="fb-reply-head">' + who + ' · ' + fbEsc(fbTime(r.createdAt)) + '</div><div class="fb-reply-body">' + fbEsc(r.content) + '</div>' + fbAttHtml(r.attachments) + '</div>';
+    });
+    html += '</div>';
+    return html;
+}
+function renderFeedbackList() {
+    var box = document.getElementById('fbList');
+    if (!box) return;
+    if (!xyFeedbackLoaded && !xyFeedbackError) {
+        box.innerHTML = '<div class="fb-empty">' + fbEsc(fbT('加载中…', 'Loading…')) + '</div>';
+        return;
+    }
+    if (xyFeedbackError && !xyFeedbackLoaded) {
+        box.innerHTML = '<div class="fb-empty">' + fbEsc(xyFeedbackError) + '</div>';
+        return;
+    }
+    if (!xyFeedbackItems.length) {
+        box.innerHTML = '<div class="fb-empty">' + fbEsc(fbT('还没有人提交反馈', 'No feedback yet')) + '</div>';
+        return;
+    }
+    box.innerHTML = xyFeedbackItems.map(fbRenderItem).join('');
+}
+function loadFeedbackWall(force) {
+    document.querySelectorAll('[data-zh-ph]').forEach(function (el) {
+        el.placeholder = (currentLang === 'zh') ? el.getAttribute('data-zh-ph') : el.getAttribute('data-en-ph');
+    });
+    if (xyFeedbackLoading) return;
+    if (xyFeedbackLoaded && !force) { renderFeedbackList(); return; }
+    xyFeedbackLoading = true;
+    if (!xyFeedbackLoaded) { xyFeedbackError = ''; renderFeedbackList(); }
+    fetch(FEEDBACK_API + '/api/feedback?limit=30', { cache: 'no-store' }).then(function (res) {
+        return res.json();
+    }).then(function (data) {
+        if (!data || !data.ok) throw new Error((data && data.error) || 'load failed');
+        xyFeedbackItems = data.items || [];
+        xyFeedbackLoaded = true;
+        xyFeedbackError = '';
+        renderFeedbackList();
+    }).catch(function () {
+        if (!xyFeedbackLoaded) {
+            xyFeedbackError = fbT('反馈列表加载失败，请稍后重试', 'Failed to load feedback, please try again later.');
+            renderFeedbackList();
+        }
+    }).finally(function () { xyFeedbackLoading = false; });
+}
+function fbCompressImage(file) {
+    return new Promise(function (resolve, reject) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+            try {
+                var max = 1280, w = img.naturalWidth, h = img.naturalHeight;
+                if (w > max || h > max) { var s = Math.min(max / w, max / h); w = Math.round(w * s); h = Math.round(h * s); }
+                var canvas = document.createElement('canvas');
+                canvas.width = w; canvas.height = h;
+                var ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                canvas.toBlob(function (blob) {
+                    URL.revokeObjectURL(url);
+                    if (blob) resolve(blob); else reject(new Error(fbT('图片压缩失败', 'Image compression failed')));
+                }, 'image/jpeg', 0.8);
+            } catch (e) { URL.revokeObjectURL(url); reject(e); }
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); reject(new Error(fbT('图片读取失败', 'Failed to read image'))); };
+        img.src = url;
+    });
+}
+async function fbPrepareImages(input) {
+    var files = input && input.files ? Array.from(input.files) : [];
+    if (files.length > 2) throw new Error(fbT('最多上传 2 张图片', 'Up to 2 images'));
+    var out = [];
+    for (var i = 0; i < files.length; i++) {
+        var file = files[i];
+        if (!/^image\/(jpeg|png|webp)$/i.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) {
+            throw new Error(fbT('图片格式不支持（仅支持 jpg / png / webp）', 'Unsupported image format (jpg / png / webp only)'));
+        }
+        if (file.size > 25 * 1024 * 1024) throw new Error(fbT('图片太大', 'Image is too large'));
+        var blob = await fbCompressImage(file);
+        if (blob.size > 1.5 * 1024 * 1024) throw new Error(fbT('图片太大（单张不能超过 1.5MB）', 'Image too large (max 1.5MB each)'));
+        var name = (file.name.replace(/\.[^.]+$/, '') || 'image') + '.jpg';
+        out.push(new File([blob], name, { type: 'image/jpeg' }));
+    }
+    return out;
+}
+async function submitFeedback() {
+    var btn = document.getElementById('fbSubmitBtn');
+    var msg = document.getElementById('fbFormMsg');
+    if (!btn || btn.disabled) return;
+    var titleEl = document.getElementById('fbTitle');
+    var contentEl = document.getElementById('fbContent');
+    var contactEl = document.getElementById('fbContact');
+    var logInput = document.getElementById('fbLogInput');
+    var title = titleEl ? titleEl.value.trim() : '';
+    var content = contentEl ? contentEl.value.trim() : '';
+    var contact = contactEl ? contactEl.value.trim() : '';
+    if (msg) { msg.style.color = '#8794a3'; msg.textContent = ''; }
+    if (!title) { if (msg) msg.textContent = fbT('请填写问题标题', 'Please enter a title'); return; }
+    if (!content) { if (msg) msg.textContent = fbT('请填写问题内容', 'Please enter details'); return; }
+    var logFile = logInput && logInput.files ? logInput.files[0] : null;
+    if (logFile) {
+        if (!/\.(txt|log|zip)$/i.test(logFile.name)) { if (msg) msg.textContent = fbT('日志格式不支持（仅支持 txt / log / zip）', 'Unsupported log format (txt / log / zip only)'); return; }
+        if (logFile.size > 1.5 * 1024 * 1024) { if (msg) msg.textContent = fbT('日志文件太大（不能超过 1.5MB）', 'Log file too large (max 1.5MB)'); return; }
+    }
+    btn.disabled = true;
+    if (msg) { msg.style.color = '#8794a3'; msg.textContent = fbT('正在提交…', 'Submitting…'); }
+    try {
+        var images = await fbPrepareImages(document.getElementById('fbImageInput'));
+        var fd = new FormData();
+        fd.append('title', title);
+        fd.append('content', content);
+        fd.append('contact', contact);
+        fd.append('website', document.getElementById('fbWebsite') ? document.getElementById('fbWebsite').value : '');
+        var pi = 0;
+        for (var i = 0; i < images.length; i++) {
+            var imgFile = images[i];
+            var pName = (imgFile && typeof imgFile.name === 'string') ? imgFile.name : ('image' + (++pi) + '.jpg');
+            fd.append('images', imgFile, pName);
+        }
+        if (logFile) fd.append('log', logFile, logFile.name || 'log.txt');
+        var res = await fetch(FEEDBACK_API + '/api/feedback', { method: 'POST', body: fd });
+        var data = await res.json();
+        if (!data || !data.ok) throw new Error((data && data.error) || fbT('提交失败', 'Submit failed'));
+        if (titleEl) titleEl.value = '';
+        if (contentEl) contentEl.value = '';
+        if (contactEl) contactEl.value = '';
+        if (logInput) logInput.value = '';
+        var imgInput = document.getElementById('fbImageInput');
+        if (imgInput) imgInput.value = '';
+        if (msg) { msg.style.color = '#16a34a'; msg.textContent = fbT('提交成功，感谢反馈！', 'Submitted, thank you!') + ' ' + (data.ticket || ''); }
+        showToast(fbT('反馈已提交', 'Feedback submitted'), 'success');
+        await loadFeedbackWall(true);
+    } catch (e) {
+        var em = (e && e.message) ? e.message : fbT('提交失败，请稍后重试', 'Submit failed, please try again later.');
+        if (msg) { msg.style.color = '#dc2626'; msg.textContent = em; }
+        showToast(em, 'warning');
+    } finally {
+        btn.disabled = false;
+    }
+}
 (function init() {
     try {
         const savedTheme = localStorage.getItem('xyTheme');

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XYCL 反馈管理</title>
+<style>
+:root{--bg:#0f172a;--card:#162033;--line:#26324a;--text:#e5e7eb;--muted:#94a3b8;--primary:#3b9bff;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;background:rgba(15,23,42,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);}
+.top h1{font-size:17px;margin:0 12px 0 0;white-space:nowrap;}
+.top input[type=password],.top input[type=text]{background:#0b1220;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 10px;font-size:13px;min-width:210px;outline:none;}
+.top input:focus{border-color:var(--primary);}
+.btn{border:none;border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;background:var(--primary);color:#fff;}
+.btn:hover{opacity:.9;}
+.btn[disabled]{opacity:.5;cursor:default;}
+.btn.ghost{background:#22304a;color:#cbd5e1;font-weight:600;}
+.btn.danger{background:#b91c1c;}
+.btn.small{padding:5px 10px;font-size:12px;}
+.remember{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap;}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 60px;}
+.status{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.6;white-space:pre-wrap;}
+.status.err{color:#fca5a5;}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.title{font-size:16px;font-weight:700;line-height:1.45;word-break:break-word;}
+.meta{font-size:11px;color:var(--muted);white-space:nowrap;text-align:right;line-height:1.7;}
+.badge{display:inline-block;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;margin-left:5px;vertical-align:1px;}
+.badge.pub{background:#14532d;color:#86efac;}.badge.hid{background:#7f1d1d;color:#fecaca;}
+.contact{font-size:12px;color:#93c5fd;margin:6px 0 0;word-break:break-all;}
+.content{margin-top:10px;line-height:1.75;color:#cbd5e1;white-space:pre-wrap;word-break:break-word;}
+.atts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.att-btn{border:1px solid #2d4057;background:#1f2a37;color:#93c5fd;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;word-break:break-all;}
+.reply{margin-top:12px;padding:10px 12px;background:#1a2430;border-left:3px solid var(--primary);border-radius:0 10px 10px 0;}
+.reply-head{font-size:12px;font-weight:700;color:#7cc4ff;margin-bottom:4px;}
+.reply-body{font-size:13px;line-height:1.7;color:#d1d5db;white-space:pre-wrap;word-break:break-word;}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.reply-box{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;}
+.reply-box textarea{width:100%;min-height:88px;resize:vertical;background:#0b1220;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px 12px;font-size:13px;line-height:1.6;outline:none;font-family:inherit;}
+.reply-box textarea:focus{border-color:var(--primary);}
+.file-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:9px;align-items:center;font-size:12px;color:var(--muted);}
+.file-row input[type=file]{font-size:12px;color:var(--muted);max-width:100%;}
+.reply-actions{display:flex;align-items:center;gap:10px;margin-top:9px;flex-wrap:wrap;}
+.msg{font-size:12px;color:var(--muted);}
+.empty{text-align:center;padding:36px 12px;color:var(--muted);border:1px dashed var(--line);border-radius:14px;}
+@media (max-width:640px){.head{flex-direction:column;}.meta{text-align:left;}.top h1{width:100%;}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>XYCL 反馈管理</h1>
+  <input id="tokenInput" type="password" placeholder="管理密码 ADMIN_TOKEN" autocomplete="off">
+  <label class="remember"><input id="rememberToken" type="checkbox"> 记住密码</label>
+  <button class="btn" id="loadBtn" onclick="loadList()">加载反馈</button>
+  <button class="btn ghost" onclick="clearToken()">清除密码</button>
+</div>
+<div class="wrap">
+  <p class="status" id="status">请输入管理密码后点「加载反馈」。</p>
+  <div id="list"></div>
+</div>
+<script>
+const API = 'https://xycl-feedback.xyu071852.workers.dev';
+let token = '';
+let items = [];
+let loading = false;
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+function fmtTime(ts) { try { return new Date(ts).toLocaleString('zh-CN', { hour12: false }); } catch (e) { return ''; } }
+function setStatus(text, isErr) { var s = $('status'); s.textContent = text || ''; s.className = 'status' + (isErr ? ' err' : ''); }
+function readToken() {
+    token = ($('tokenInput').value || '').trim();
+    if (!token) { setStatus('请先输入管理密码。', true); return false; }
+    return true;
+}
+function rememberToken() {
+    try {
+        if ($('rememberToken').checked) { localStorage.setItem('xyAdminToken', token); sessionStorage.removeItem('xyAdminToken'); }
+        else { sessionStorage.setItem('xyAdminToken', token); localStorage.removeItem('xyAdminToken'); }
+    } catch (e) {}
+}
+function clearToken() {
+    token = '';
+    try { localStorage.removeItem('xyAdminToken'); sessionStorage.removeItem('xyAdminToken'); } catch (e) {}
+    $('tokenInput').value = ''; $('list').innerHTML = ''; items = [];
+    setStatus('已清除密码。');
+}
+(function restoreToken() {
+    try {
+        var t = localStorage.getItem('xyAdminToken') || sessionStorage.getItem('xyAdminToken') || '';
+        if (t) { $('tokenInput').value = t; $('rememberToken').checked = !!localStorage.getItem('xyAdminToken'); }
+    } catch (e) {}
+})();
+async function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({}, opts.headers || {}, { 'Authorization': 'Bearer ' + token });
+    var res = await fetch(API + path, opts);
+    var text = await res.text();
+    var data = null;
+    try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+    if (!res.ok || !data || !data.ok) {
+        var msg = (data && data.error) ? data.error : ('请求失败 (' + res.status + ')');
+        var err = new Error(msg); err.status = res.status; throw err;
+    }
+    return data;
+}
+async function loadList() {
+    if (loading) return;
+    if (!readToken()) return;
+    rememberToken();
+    loading = true;
+    $('loadBtn').disabled = true;
+    setStatus('正在加载反馈…');
+    try {
+        var data = await api('/api/admin/feedback', { cache: 'no-store' });
+        items = data.items || [];
+        render();
+        setStatus('共 ' + items.length + ' 条反馈（最多显示最近 80 条）。');
+    } catch (e) {
+        if (e.status === 401) setStatus('密码错误或未授权（401）。', true);
+        else setStatus('加载失败：' + e.message, true);
+    } finally { loading = false; $('loadBtn').disabled = false; }
+}
+function attButtons(atts) {
+    if (!atts || !atts.length) return '';
+    return '<div class="atts">' + atts.map(function (a) {
+        var icon = a.kind === 'image' ? '🖼' : '📄';
+        var kb = a.size ? ' (' + Math.max(1, Math.round(a.size / 1024)) + ' KB)' : '';
+        return '<button class="att-btn" data-id="' + Number(a.id) + '" data-name="' + esc(a.filename || 'file') + '" data-kind="' + esc(a.kind || '') + '" onclick="openAtt(this)">' + icon + ' ' + esc(a.filename || 'file') + kb + '</button>';
+    }).join('') + '</div>';
+}
+function render() {
+    var list = $('list');
+    if (!items.length) { list.innerHTML = '<div class="empty">还没有反馈。</div>'; return; }
+    list.innerHTML = items.map(function (it) {
+        var id = Number(it.id);
+        var html = '<div class="item" data-id="' + id + '">';
+        html += '<div class="head"><div class="title">' + esc(it.title) + '<span class="badge ' + (Number(it.visible) ? 'pub' : 'hid') + '">' + (Number(it.visible) ? '公开' : '已隐藏') + '</span></div>';
+        html += '<div class="meta">' + esc(it.ticket || '') + '<br>' + esc(fmtTime(it.createdAt)) + '</div></div>';
+        if (it.contact) html += '<div class="contact">联系方式：' + esc(it.contact) + '</div>';
+        html += '<div class="content">' + esc(it.content) + '</div>';
+        html += attButtons(it.attachments);
+        (it.replies || []).forEach(function (r) {
+            html += '<div class="reply"><div class="reply-head">' + (r.author === 'admin' ? '作者回复' : esc(r.author)) + ' · ' + esc(fmtTime(r.createdAt)) + '</div><div class="reply-body">' + esc(r.content) + '</div>' + attButtons(r.attachments) + '</div>';
+        });
+        html += '<div class="reply-box"><textarea id="reply-' + id + '" maxlength="5000" placeholder="输入回复内容…"></textarea>';
+        html += '<div class="file-row"><label>图片（可选，最多2张，≤1.5MB）：<input type="file" id="replyImg-' + id + '" accept="image/jpeg,image/png,image/webp" multiple></label><label>日志（可选，txt/log/zip，≤1.5MB）：<input type="file" id="replyLog-' + id + '" accept=".txt,.log,.zip,text/plain,application/zip"></label></div>';
+        html += '<div class="reply-actions"><button class="btn" id="replyBtn-' + id + '" onclick="submitReply(' + id + ')">发送回复</button><span class="msg" id="replyMsg-' + id + '"></span></div></div>';
+        html += '<div class="actions"><button class="btn ghost small" onclick="setAction(' + id + ',\'' + (Number(it.visible) ? 'hide' : 'show') + '\')">' + (Number(it.visible) ? '隐藏' : '公开显示') + '</button>';
+        html += '<button class="btn danger small" onclick="setAction(' + id + ',\'delete\')">删除</button>';
+        html += '<button class="btn ghost small" onclick="toggleReply(' + id + ')">展开/收起回复框</button></div>';
+        html += '</div>';
+        return html;
+    }).join('');
+}
+function toggleReply(id) {
+    var box = document.getElementById('reply-' + id);
+    if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function compressImage(file) {
+    return new Promise(function (resolve, reject) {
+        var url = URL.createObjectURL(file);
+        var img = new Image();
+        img.onload = function () {
+            try {
+                var max = 1280, w = img.naturalWidth, h = img.naturalHeight;
+                if (w > max || h > max) { var s = Math.min(max / w, max / h); w = Math.round(w * s); h = Math.round(h * s); }
+                var canvas = document.createElement('canvas');
+                canvas.width = w; canvas.height = h;
+                var ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+                ctx.drawImage(img, 0, 0, w, h);
+                canvas.toBlob(function (blob) { URL.revokeObjectURL(url); if (blob) resolve(blob); else reject(new Error('图片压缩失败')); }, 'image/jpeg', 0.8);
+            } catch (e) { URL.revokeObjectURL(url); reject(e); }
+        };
+        img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('图片读取失败')); };
+        img.src = url;
+    });
+}
+async function prepareImages(input) {
+    var files = input && input.files ? Array.from(input.files) : [];
+    if (files.length > 2) throw new Error('最多上传 2 张图片');
+    var out = [];
+    for (var i = 0; i < files.length; i++) {
+        var file = files[i];
+        if (!/^image\/(jpeg|png|webp)$/i.test(file.type) && !/\.(jpe?g|png|webp)$/i.test(file.name)) throw new Error('图片格式不支持（仅支持 jpg / png / webp）');
+        if (file.size > 25 * 1024 * 1024) throw new Error('图片太大');
+        var blob = await compressImage(file);
+        if (blob.size > 1.5 * 1024 * 1024) throw new Error('图片太大（单张不能超过 1.5MB）');
+        var name = (file.name.replace(/\.[^.]+$/, '') || 'image') + '.jpg';
+        out.push(new File([blob], name, { type: 'image/jpeg' }));
+    }
+    return out;
+}
+async function submitReply(id) {
+    var btn = document.getElementById('replyBtn-' + id);
+    var msg = document.getElementById('replyMsg-' + id);
+    var ta = document.getElementById('reply-' + id);
+    var content = ta ? ta.value.trim() : '';
+    if (!content) { if (msg) msg.textContent = '请填写回复内容'; return; }
+    var imgInput = document.getElementById('replyImg-' + id);
+    var logInput = document.getElementById('replyLog-' + id);
+    var logFile = logInput && logInput.files ? logInput.files[0] : null;
+    if (logFile) {
+        if (!/\.(txt|log|zip)$/i.test(logFile.name)) { if (msg) msg.textContent = '日志格式不支持（仅支持 txt / log / zip）'; return; }
+        if (logFile.size > 1.5 * 1024 * 1024) { if (msg) msg.textContent = '日志文件太大（不能超过 1.5MB）'; return; }
+    }
+    btn.disabled = true; if (msg) msg.textContent = '正在发送…';
+    try {
+        var images = await prepareImages(imgInput);
+        var fd = new FormData();
+        fd.append('feedbackId', String(id));
+        fd.append('content', content);
+        images.forEach(function (f, i) { fd.append('images', f, f.name || ('image' + (i + 1) + '.jpg')); });
+        if (logFile) fd.append('log', logFile, logFile.name || 'log.txt');
+        await api('/api/admin/reply', { method: 'POST', body: fd });
+        await loadList();
+    } catch (e) {
+        if (btn) btn.disabled = false; if (msg) msg.textContent = e.message;
+    }
+}
+async function setAction(id, action) {
+    if (action === 'delete' && !confirm('确定要删除这条反馈及其所有回复吗？')) return;
+    if (!readToken()) return;
+    try {
+        await api('/api/admin/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, action: action }) });
+        await loadList();
+    } catch (e) { setStatus('操作失败：' + e.message, true); }
+}
+async function openAtt(btn) {
+    if (!readToken()) return;
+    var id = btn.getAttribute('data-id');
+    var name = btn.getAttribute('data-name') || 'file';
+    var kind = btn.getAttribute('data-kind');
+    btn.disabled = true;
+    try {
+        var res = await fetch(API + '/api/attachment/' + encodeURIComponent(id), { headers: { 'Authorization': 'Bearer ' + token } });
+        if (!res.ok) throw new Error('读取附件失败 (' + res.status + ')');
+        var blob = await res.blob();
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = name;
+        if (kind === 'image') { a.target = '_blank'; a.rel = 'noopener'; }
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+    } catch (e) { setStatus('附件打开失败：' + e.message, true); }
+    finally { btn.disabled = false; }
+}
+</script>
+</body>
+</html>
