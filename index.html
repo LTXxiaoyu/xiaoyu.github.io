@@ -10,12 +10,14 @@ body{background-color:#ffffff;color:#333333;min-height:100vh;display:flex;flex-d
 body.dark-mode{background-color:#121212;color:#eeeeee;}
 header{background-color:#ffffff;box-shadow:0 2px 10px rgba(0,0,0,0.05);position:sticky;top:0;z-index:100;transition:background-color .35s ease,box-shadow .35s ease;flex-shrink:0;}
 body.dark-mode header{background-color:#1e1e1e;box-shadow:0 2px 10px rgba(255,255,255,0.05);}
-nav{max-width:1200px;margin:0 auto;display:flex;justify-content:center;align-items:center;gap:50px;padding:15px 20px;position:relative;}
+nav{max-width:none;margin:0 auto;display:flex;justify-content:center;align-items:center;gap:50px;padding:15px 24px 15px 80px;position:relative;}
 nav a{text-decoration:none;color:#666666;font-size:16px;font-weight:500;padding-bottom:5px;border-bottom:3px solid transparent;transition:color 0.3s ease,border-color 0.3s ease;cursor:pointer;white-space:nowrap;}
 body.dark-mode nav a{color:#aaaaaa;}
 nav a:hover{color:#2b9bff;}
 nav a.active{color:#2b9bff;border-bottom:3px solid #2b9bff;}
-.nav-controls{position:absolute;right:20px;display:flex;gap:20px;align-items:center;}
+.nav-controls{position:absolute;right:24px;display:flex;gap:16px;align-items:center;}
+.nav-avatar-btn{border:none;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:0;}
+.nav-avatar-btn .fb-avatar{width:34px;height:34px;}
 
 .custom-select{position:relative;min-width:96px;}
 .select-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border:1px solid #d0d7de;border-radius:6px;background:#fff;cursor:pointer;font-size:13px;color:#333;transition:border-color .2s,background-color .3s,color .3s;user-select:none;white-space:nowrap;}
@@ -214,6 +216,10 @@ body.dark-mode .fb-file-input{color:#cbd5e1;}
 .fb-btn.ghost{background:#e8f2fc;color:#2563eb;font-weight:600;padding:7px 14px;font-size:13px;}
 body.dark-mode .fb-btn.ghost{background:#262626;color:#7cc4ff;}
 .fb-form-msg{font-size:12px;color:#8794a3;line-height:1.6;}
+.modal-box.comm-form{max-width:min(94vw,640px);width:100%;}
+.fb-lightbox-box{background:#fff;border-radius:12px;padding:8px;box-shadow:0 20px 60px rgba(0,0,0,.4);max-width:92vw;max-height:88vh;display:flex;align-items:center;justify-content:center;}
+body.dark-mode .fb-lightbox-box{background:#1e1e1e;}
+.fb-lightbox-img{display:block;max-width:88vw;max-height:82vh;width:auto;height:auto;border-radius:8px;}
 .fb-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;}
 .fb-list-head .fb-section-title{font-size:17px;font-weight:700;color:#222;margin:0;}
 body.dark-mode .fb-list-head .fb-section-title{color:#fff;}
@@ -239,7 +245,7 @@ body.dark-mode .fb-detail .fb-reply{background:#1a2430;}
 .fb-detail .fb-reply-body{font-size:13px;line-height:1.7;color:#334155;white-space:pre-wrap;word-break:break-word;}
 body.dark-mode .fb-detail .fb-reply-body{color:#d1d5db;}
 .fb-attachments{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;}
-.fb-thumb-wrap{display:block;border-radius:9px;overflow:hidden;border:1px solid #d7e2ee;background:#fff;line-height:0;}
+.fb-thumb-wrap{display:block;border-radius:9px;overflow:hidden;border:1px solid #d7e2ee;background:#fff;line-height:0;cursor:zoom-in;}
 body.dark-mode .fb-thumb-wrap{border-color:#3a3a3a;background:#252525;}
 .fb-thumb{display:block;width:96px;height:96px;object-fit:cover;}
 .fb-log-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#2563eb;text-decoration:none;background:#eef6ff;border:1px solid #d7e8ff;border-radius:8px;padding:6px 9px;word-break:break-all;}
@@ -258,6 +264,7 @@ body.dark-mode .fb-detail-content{color:#e5e7eb;}
 .fb-votes{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
 .fb-vote-btn{border:1px solid #d7e2ee;background:#fff;color:#334155;border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;}
 .fb-vote-btn.active{border-color:#3b82f6;color:#2563eb;background:#eef6ff;}
+.fb-vote-btn svg{vertical-align:-2px;margin-right:3px;}
 body.dark-mode .fb-vote-btn{background:#252525;border-color:#444;color:#ddd;}
 body.dark-mode .fb-vote-btn.active{background:#1a2430;border-color:#3b82f6;color:#7cc4ff;}
 @media (max-width:760px){.fb-cols{flex-direction:column;}.fb-right{border-left:none;border-top:1px solid #e9eef5;padding-left:0;padding-top:16px;}body.dark-mode .fb-right{border-color:#333;}.fb-item-head{flex-direction:column;gap:3px;}.fb-item-meta{padding-top:0;}}
@@ -372,14 +379,14 @@ nav a{font-size:12px;padding:5px 6px;}
 .select-box{padding:4px 7px;font-size:11px;}
 }
 /* ===== XYCL 反馈 / 社区 / 资料 / 封禁 ===== */
-.fb-page{max-width:960px;width:100%;margin:0 auto 120px;padding:0 4px;}
+.fb-page{max-width:none;width:100%;margin:0 auto 120px;padding:0 24px;}
 .fb-page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
 .fb-page-title{font-size:26px;font-weight:800;color:#1f2937;}
 body.dark-mode .fb-page-title{color:#fff;}
 .fb-page-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
-.fb-text-btn{border:none;background:none;color:#475569;font-size:15px;font-weight:500;cursor:pointer;padding:0;border-bottom:2px solid transparent;text-decoration:underline;text-underline-offset:4px;}
+.fb-text-btn{border:none;background:none;color:#2b9bff;font-size:15px;font-weight:600;cursor:pointer;padding:0;border-bottom:2px solid transparent;text-decoration:underline;text-underline-offset:4px;}
 .fb-text-btn:hover{color:#2b9bff;}
-body.dark-mode .fb-text-btn{color:#cbd5e1;}
+body.dark-mode .fb-text-btn{color:#5fb2ff;}
 .fb-profile-chip{display:inline-flex;align-items:center;gap:7px;border:none;background:none;color:#475569;font-size:13px;font-weight:500;cursor:pointer;padding:0;max-width:220px;}
 .fb-profile-chip span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 body.dark-mode .fb-profile-chip{color:#cbd5e1;}
@@ -481,7 +488,7 @@ body.dark-mode .comm-content{color:#e5e7eb;}
 <a onclick="switchTab(event,'community')" data-zh="社区" data-en="Community">社区</a>
 <a onclick="switchTab(event,'support')" data-zh="支持我们" data-en="Support Us">支持我们</a>
 <div class="nav-controls">
-
+<button class="nav-avatar-btn" id="navProfileBtn" onclick="openProfileModal()" title="设置名字和头像"><span class="fb-avatar fb-avatar-default">?</span></button>
 <div class="custom-select">
 <div class="select-box" id="themeBox" onclick="toggleDropdown(event,'themeDropdown')">
 <span id="themeLabel">跟随系统</span>
@@ -606,8 +613,6 @@ body.dark-mode .comm-content{color:#e5e7eb;}
 </div>
 
 </div>
-<div class="fb-contact-divider"></div>
-<button class="fb-online-btn" onclick="openReportFlow(event)" data-zh="在线反馈" data-en="Online Feedback">在线反馈</button>
 </div>
 </div>
 
@@ -616,7 +621,6 @@ body.dark-mode .comm-content{color:#e5e7eb;}
 <div class="fb-page-head">
 <div class="fb-page-title" data-zh="问题反馈" data-en="Feedback">问题反馈</div>
 <div class="fb-page-actions">
-<button class="fb-profile-chip" id="issueProfileBtn" onclick="openProfileModal()" data-zh="设置名字和头像" data-en="Set name and avatar">设置名字和头像</button>
 <button class="fb-text-btn" onclick="openReportFlow(event)" data-zh="反馈问题" data-en="Feedback">反馈问题</button>
 </div>
 </div>
@@ -630,12 +634,8 @@ body.dark-mode .comm-content{color:#e5e7eb;}
 <div class="fb-page-head">
 <div class="fb-page-title" data-zh="社区" data-en="Community">社区</div>
 <div class="fb-page-actions">
-<button class="fb-profile-chip" id="commProfileBtn" onclick="openProfileModal()" data-zh="设置名字和头像" data-en="Set name and avatar">设置名字和头像</button>
+<button class="fb-text-btn" onclick="openCommunityCompose(event)" data-zh="发表评论" data-en="Post">发表评论</button>
 </div>
-</div>
-<div class="comm-compose-wrap" id="commComposeWrap">
-<textarea id="commContent" class="fb-textarea comm-textarea" maxlength="1000" data-zh-ph="分享你的想法…" data-en-ph="Share your thoughts…" placeholder="分享你的想法…"></textarea>
-<div class="comm-compose-foot"><span class="fb-form-msg" id="commMsg"></span><button class="fb-btn" id="commPostBtn" onclick="submitCommunityPost()" data-zh="发布" data-en="Post">发布</button></div>
 </div>
 <div class="fb-list" id="commList"><div class="fb-empty">加载中…</div></div>
 <div class="fb-detail" id="commDetail" style="display:none;"></div>
@@ -836,9 +836,32 @@ body.dark-mode .comm-content{color:#e5e7eb;}
 </div>
 </div>
 
+<div class="modal-mask" id="commModal" onclick="maskClose(event,'commModal')">
+<div class="modal-box comm-form">
+<button class="modal-x" onclick="closeModal('commModal')" aria-label="close">&times;</button>
+<div class="modal-title" data-zh="发表评论" data-en="New Post">发表评论</div>
+<div class="fb-field">
+<div class="fb-label-row"><label class="fb-label" for="commContent" data-zh="内容（1-1000字）" data-en="Content (1-1000 chars)">内容（1-1000字）</label><span class="fb-count" id="commCount">0/1000</span></div>
+<textarea class="fb-textarea" id="commContent" maxlength="1000" data-zh-ph="分享你的想法…" data-en-ph="Share your thoughts…" placeholder="分享你的想法…" oninput="commOnInput()"></textarea>
+</div>
+<div class="fb-field">
+<label class="fb-label" data-zh="图片（最多3张）" data-en="Images (up to 3)">图片（最多3张）</label>
+<input class="fb-hidden-file" id="commImageInput" type="file" accept="image/jpeg,image/png,image/webp" multiple onchange="fbUpdateUploadLabels()">
+<div class="fb-upload-box" onclick="fbPickFile('commImageInput')"><span class="fb-upload-name" id="commImageName">点击选择图片</span><span class="fb-upload-clear" id="commImageClear" onclick="event.stopPropagation();fbClearInput('commImageInput')">×</span></div>
+</div>
+<div class="fb-actions"><button class="fb-btn" id="commPostBtn" onclick="submitCommunityPost()" data-zh="发布" data-en="Post">发布</button><span class="fb-form-msg" id="commMsg"></span></div>
+</div>
+</div>
+
+<div class="modal-mask" id="imgLightbox" onclick="closeModal('imgLightbox')">
+<div class="fb-lightbox-box">
+<img class="fb-lightbox-img" id="imgLightboxImg" src="" alt="">
+</div>
+</div>
+
 <script>
 let currentLang = 'zh';
-let themeMode = 'system';
+let themeMode = 'light';
 let selectedVersion = '';
 let selectedRoute = '';
 
@@ -1505,6 +1528,9 @@ function showToast(message, type, duration) {
 /* ---------------- 在线反馈 / 社区 ---------------- */
 const FEEDBACK_API = 'https://fb.xycl.de5.net';
 const FB_DL_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>';
+const FB_UP_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v10H4V10h3z"/><path d="M7 10l4-7a2 2 0 0 1 2 2v4h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17 20H7"/></svg>';
+const FB_DOWN_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 14V4h3v10h-3z"/><path d="M17 14l-4 7a2 2 0 0 1-2-2v-4H6a2 2 0 0 1-2-2.3l1.2-6A2 2 0 0 1 7 4h10"/></svg>';
+const FB_LIKE_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.5-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.5 12C19 16.6 12 21 12 21z"/></svg>';
 const REASON_TEXT = { 1: '多次发布无用信息', 2: '发布色情内容' };
 let xyFeedbackItems = [];
 let xyFeedbackLoaded = false;
@@ -1572,10 +1598,11 @@ function xyProfileChipHtml() {
     return '<span class="fb-avatar fb-avatar-default">?</span><span>' + fbT('设置名字和头像', 'Set name and avatar') + '</span>';
 }
 function xyUpdateProfileUi() {
-    ['issueProfileBtn', 'commProfileBtn'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) el.innerHTML = xyProfileChipHtml();
-    });
+    var el = document.getElementById('navProfileBtn');
+    if (el) {
+        el.innerHTML = xyProfile.nickname ? xyAvatarHtml(xyProfile) : '<span class="fb-avatar fb-avatar-default">?</span>';
+        el.title = xyProfile.nickname || fbT('设置名字和头像', 'Set name and avatar');
+    }
 }
 function xyLoadLocalProfile() {
     try {
@@ -1694,6 +1721,13 @@ async function saveProfile() {
         if (msg) { msg.style.color = '#dc2626'; msg.textContent = (e && e.message) ? e.message : fbT('保存失败', 'Save failed'); }
     } finally { if (btn) btn.disabled = false; }
 }
+function fbOpenImage(src) {
+    var box = document.getElementById('imgLightbox');
+    var img = document.getElementById('imgLightboxImg');
+    if (!box || !img || !src) return;
+    img.src = src;
+    openModal('imgLightbox');
+}
 function fbAttHtml(atts, opts) {
     if (!atts || !atts.length) return '';
     opts = opts || {};
@@ -1701,7 +1735,7 @@ function fbAttHtml(atts, opts) {
     atts.forEach(function (a) {
         var url = FEEDBACK_API + '/api/attachment/' + encodeURIComponent(a.id);
         if (a.kind === 'image') {
-            html += '<a class="fb-thumb-wrap" href="' + url + '" target="_blank" rel="noopener"><img class="fb-thumb" loading="lazy" src="' + url + '" alt="' + fbEsc(a.filename || 'image') + '"></a>';
+            html += '<span class="fb-thumb-wrap" onclick="event.stopPropagation();fbOpenImage(this.querySelector(\'img\').src)"><img class="fb-thumb" loading="lazy" src="' + url + '" alt="' + fbEsc(a.filename || 'image') + '"></span>';
         } else {
             var kb = a.size ? ' (' + Math.max(1, Math.round(a.size / 1024)) + ' KB)' : '';
             html += '<div class="fb-logbox"><div class="fb-loghead"><span class="fb-logname">' + fbEsc(a.filename || 'log') + kb + '</span><a class="fb-dl-btn" href="' + url + '" download="' + fbEsc(a.filename || 'log') + '" target="_blank" rel="noopener" title="' + fbT('下载', 'Download') + '">' + FB_DL_SVG + '</a></div>';
@@ -1741,8 +1775,8 @@ function fbRenderItem(item) {
     html += fbAttHtml(item.attachments, { preview: false });
     if (rep) html += '<div class="fb-reply"><div class="fb-reply-head">' + fbT('作者回复', 'Admin reply') + '</div><div class="fb-reply-body">' + fbEsc(rep.content) + '</div></div>';
     var my = Number(item.myVote || 0);
-    html += '<div class="fb-votes" style="margin-top:7px;"><button class="fb-vote-btn' + (my === 1 ? ' active' : '') + '" onclick="event.stopPropagation();fbVote(' + Number(item.id) + ',1)">👍 ' + fbT('有帮助', 'Helpful') + ' (' + Number(item.likes || 0) + ')</button>';
-    html += '<button class="fb-vote-btn' + (my === -1 ? ' active' : '') + '" onclick="event.stopPropagation();fbVote(' + Number(item.id) + ',-1)">👎 ' + fbT('没帮助', 'Not helpful') + ' (' + Number(item.dislikes || 0) + ')</button>';
+    html += '<div class="fb-votes" style="margin-top:7px;"><button class="fb-vote-btn' + (my === 1 ? ' active' : '') + '" onclick="event.stopPropagation();fbVote(' + Number(item.id) + ',1)">' + FB_UP_SVG + ' ' + fbT('有帮助', 'Helpful') + ' (' + Number(item.likes || 0) + ')</button>';
+    html += '<button class="fb-vote-btn' + (my === -1 ? ' active' : '') + '" onclick="event.stopPropagation();fbVote(' + Number(item.id) + ',-1)">' + FB_DOWN_SVG + ' ' + fbT('没帮助', 'Not helpful') + ' (' + Number(item.dislikes || 0) + ')</button>';
     if (Number(item.commentsCount || 0) > 0) html += '<span class="fb-comment-count">' + fbT('玩家回复 ', 'Replies ') + Number(item.commentsCount) + '</span>';
     html += '</div></div>';
     return html;
@@ -1758,8 +1792,8 @@ function fbRenderDetail(item) {
         html += '<div class="fb-reply"><div class="fb-reply-head">' + fbT('作者回复', 'Admin reply') + ' · ' + fbEsc(fbTime(r.createdAt)) + '</div><div class="fb-reply-body">' + fbEsc(r.content) + '</div>' + fbAttHtml(r.attachments, { preview: true }) + '</div>';
     });
     var my = Number(item.myVote || 0);
-    html += '<div class="fb-votes"><button class="fb-vote-btn' + (my === 1 ? ' active' : '') + '" onclick="fbVote(' + Number(item.id) + ',1)">👍 ' + fbT('有帮助', 'Helpful') + ' (' + Number(item.likes || 0) + ')</button>';
-    html += '<button class="fb-vote-btn' + (my === -1 ? ' active' : '') + '" onclick="fbVote(' + Number(item.id) + ',-1)">👎 ' + fbT('没帮助', 'Not helpful') + ' (' + Number(item.dislikes || 0) + ')</button></div>';
+    html += '<div class="fb-votes"><button class="fb-vote-btn' + (my === 1 ? ' active' : '') + '" onclick="fbVote(' + Number(item.id) + ',1)">' + FB_UP_SVG + ' ' + fbT('有帮助', 'Helpful') + ' (' + Number(item.likes || 0) + ')</button>';
+    html += '<button class="fb-vote-btn' + (my === -1 ? ' active' : '') + '" onclick="fbVote(' + Number(item.id) + ',-1)">' + FB_DOWN_SVG + ' ' + fbT('没帮助', 'Not helpful') + ' (' + Number(item.dislikes || 0) + ')</button></div>';
     var comments = item.comments || [];
     html += '<div class="fb-comments"><div class="fb-comments-title">' + fbT('玩家回复', 'Player replies') + ' (' + comments.length + ')</div>';
     if (!comments.length) html += '<div class="fb-empty small">' + fbT('还没有玩家回复', 'No player replies yet') + '</div>';
@@ -1789,7 +1823,6 @@ function renderFeedbackList() {
     }
 }
 function fbOpenDetail(id) {
-    if (!xyProfile.nickname) { xyProfilePrompted = true; openProfileModal(); }
     xyFeedbackDetailId = Number(id);
     renderFeedbackList();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1822,6 +1855,7 @@ function fbApplyLang() {
     fbUpdateFormLabels();
     fbUpdateUploadLabels();
     fbOnContentInput();
+    commOnInput();
     xyUpdateProfileUi();
     renderFeedbackList();
     renderCommunity();
@@ -1898,6 +1932,15 @@ function fbUpdateUploadLabels() {
         imgName.textContent = f.length ? f.map(function (x) { return fbTruncName(x.name); }).join('、') : fbT('点击选择图片', 'Choose images');
         imgName.classList.toggle('has-file', f.length > 0);
         if (imgClear) imgClear.style.display = f.length ? '' : 'none';
+    }
+    var cimg = document.getElementById('commImageInput');
+    var cimgName = document.getElementById('commImageName');
+    var cimgClear = document.getElementById('commImageClear');
+    if (cimg && cimgName) {
+        var cf = cimg.files ? Array.from(cimg.files) : [];
+        cimgName.textContent = cf.length ? cf.map(function (x) { return fbTruncName(x.name); }).join('、') : fbT('点击选择图片', 'Choose images');
+        cimgName.classList.toggle('has-file', cf.length > 0);
+        if (cimgClear) cimgClear.style.display = cf.length ? '' : 'none';
     }
     var log = document.getElementById('fbLogInput');
     var logName = document.getElementById('fbLogName');
@@ -2059,13 +2102,11 @@ function xyOnIssuesTab() {
     xyLoadLocalProfile();
     loadFeedbackWall(true);
     xyCheckBan();
-    if (!xyProfile.nickname && !xyProfilePrompted) { xyProfilePrompted = true; openProfileModal(); }
 }
 function xyOnCommunityTab() {
     xyLoadLocalProfile();
     loadCommunity(true);
     xyCheckBan();
-    if (!xyProfile.nickname && !xyProfilePrompted) { xyProfilePrompted = true; openProfileModal(); }
 }
 function loadCommunity(force) {
     if (xyCommunityLoading) return;
@@ -2090,7 +2131,8 @@ function commRenderItem(post) {
     var html = '<div class="fb-item comm-item" onclick="commOpenDetail(' + Number(post.id) + ')">';
     html += '<div class="fb-author-row">' + xyAvatarHtml(user) + '<div class="fb-author-main"><div class="fb-user-name">' + fbEsc(user.nickname) + '</div><div class="fb-item-meta">' + fbEsc(fbTime(post.createdAt)) + '</div></div></div>';
     html += '<div class="comm-content">' + fbEsc(post.content) + '</div>';
-    html += '<div class="fb-votes" style="margin-top:8px;"><button class="fb-vote-btn' + (Number(post.myVote) === 1 ? ' active' : '') + '" onclick="event.stopPropagation();commVote(' + Number(post.id) + ')">👍 ' + fbT('赞', 'Like') + ' (' + Number(post.likes || 0) + ')</button>';
+    html += fbAttHtml(post.attachments, { preview: false });
+    html += '<div class="fb-votes" style="margin-top:8px;"><button class="fb-vote-btn' + (Number(post.myVote) === 1 ? ' active' : '') + '" onclick="event.stopPropagation();commVote(' + Number(post.id) + ')">' + FB_LIKE_SVG + ' ' + fbT('赞', 'Like') + ' (' + Number(post.likes || 0) + ')</button>';
     html += '<span class="fb-comment-count">' + fbT('评论 ', 'Comments ') + Number(post.commentsCount || 0) + '</span></div></div>';
     return html;
 }
@@ -2099,7 +2141,8 @@ function commRenderDetail(post) {
     var html = '<button class="fb-detail-back" onclick="commShowList()">‹ ' + fbT('返回', 'Back') + '</button>';
     html += '<div class="fb-detail-head"><div class="fb-author-row">' + xyAvatarHtml(user) + '<div class="fb-author-main"><div class="fb-user-name">' + fbEsc(user.nickname) + '</div><div class="fb-item-meta">' + fbEsc(fbTime(post.createdAt)) + '</div></div></div></div>';
     html += '<div class="fb-detail-content">' + fbEsc(post.content) + '</div>';
-    html += '<div class="fb-votes"><button class="fb-vote-btn' + (Number(post.myVote) === 1 ? ' active' : '') + '" onclick="commVote(' + Number(post.id) + ')">👍 ' + fbT('赞', 'Like') + ' (' + Number(post.likes || 0) + ')</button></div>';
+    html += fbAttHtml(post.attachments, { preview: true });
+    html += '<div class="fb-votes"><button class="fb-vote-btn' + (Number(post.myVote) === 1 ? ' active' : '') + '" onclick="commVote(' + Number(post.id) + ')">' + FB_LIKE_SVG + ' ' + fbT('赞', 'Like') + ' (' + Number(post.likes || 0) + ')</button></div>';
     var comments = post.comments || [];
     html += '<div class="fb-comments"><div class="fb-comments-title">' + fbT('评论', 'Comments') + ' (' + comments.length + ')</div>';
     if (!comments.length) html += '<div class="fb-empty small">' + fbT('还没有评论', 'No comments yet') + '</div>';
@@ -2112,11 +2155,10 @@ function commRenderDetail(post) {
 function renderCommunity() {
     var list = document.getElementById('commList');
     var detail = document.getElementById('commDetail');
-    var compose = document.getElementById('commComposeWrap');
     if (!list) return;
     if (detail) {
-        if (xyCommunityDetailId) { list.style.display = 'none'; if (compose) compose.style.display = 'none'; detail.style.display = 'block'; }
-        else { list.style.display = ''; if (compose) compose.style.display = ''; detail.style.display = 'none'; detail.innerHTML = ''; }
+        if (xyCommunityDetailId) { list.style.display = 'none'; detail.style.display = 'block'; }
+        else { list.style.display = ''; detail.style.display = 'none'; detail.innerHTML = ''; }
     }
     if (!xyCommunityLoaded && !xyCommunityError) list.innerHTML = '<div class="fb-empty">' + fbEsc(fbT('加载中…', 'Loading…')) + '</div>';
     else if (xyCommunityError && !xyCommunityLoaded) list.innerHTML = '<div class="fb-empty">' + fbEsc(xyCommunityError) + '</div>';
@@ -2124,12 +2166,11 @@ function renderCommunity() {
     else list.innerHTML = xyCommunityPosts.map(commRenderItem).join('');
     if (xyCommunityDetailId && detail) {
         var post = xyCommunityPosts.filter(function (x) { return Number(x.id) === Number(xyCommunityDetailId); })[0];
-        if (post) detail.innerHTML = commRenderDetail(post);
-        else { xyCommunityDetailId = 0; detail.style.display = 'none'; if (list) list.style.display = ''; if (compose) compose.style.display = ''; }
+        if (post) { detail.innerHTML = commRenderDetail(post); fbLoadLogPreviews(detail); }
+        else { xyCommunityDetailId = 0; detail.style.display = 'none'; if (list) list.style.display = ''; }
     }
 }
 function commOpenDetail(id) {
-    if (!xyProfile.nickname) { xyProfilePrompted = true; openProfileModal(); }
     xyCommunityDetailId = Number(id);
     renderCommunity();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2138,20 +2179,44 @@ function commShowList() {
     xyCommunityDetailId = 0;
     renderCommunity();
 }
+function commOnInput() {
+    var el = document.getElementById('commContent');
+    var c = document.getElementById('commCount');
+    if (el && c) c.textContent = (el.value || '').length + '/1000';
+}
+function openCommunityCompose(ev) {
+    if (ev) ev.preventDefault();
+    var ta = document.getElementById('commContent');
+    var msg = document.getElementById('commMsg');
+    if (ta) ta.value = '';
+    if (msg) { msg.textContent = ''; msg.style.color = '#8794a3'; }
+    fbClearInput('commImageInput');
+    commOnInput();
+    openModal('commModal');
+}
 async function submitCommunityPost() {
     var ta = document.getElementById('commContent');
     var content = ta ? ta.value.trim() : '';
     var msg = document.getElementById('commMsg');
+    if (msg) { msg.style.color = '#8794a3'; msg.textContent = ''; }
     if (!content) { if (msg) { msg.style.color = '#dc2626'; msg.textContent = fbT('请填写内容', 'Please write something'); } return; }
+    if (content.length > 1000) { if (msg) { msg.style.color = '#dc2626'; msg.textContent = fbT('内容不能超过 1000 字', 'Content must be 1000 characters or fewer'); } return; }
     if (!xyProfile.nickname) { xyEnsureProfile(function () { submitCommunityPost(); }); return; }
     var btn = document.getElementById('commPostBtn');
     if (btn) btn.disabled = true;
     try {
-        var res = await fetch(FEEDBACK_API + '/api/community', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: fbDeviceId(), content: content }) });
+        var images = await fbPrepareImages(document.getElementById('commImageInput'));
+        var fd = new FormData();
+        fd.append('device', fbDeviceId());
+        fd.append('content', content);
+        images.forEach(function (imgFile) { fd.append('images', imgFile, imgFile.name || 'image.jpg'); });
+        var res = await fetch(FEEDBACK_API + '/api/community', { method: 'POST', body: fd });
         var data = await res.json();
         if (!data || !data.ok) { if (xyShowApiError(data)) return; throw new Error((data && data.error) || 'post failed'); }
         if (ta) ta.value = '';
+        fbClearInput('commImageInput');
         if (msg) msg.textContent = '';
+        closeModal('commModal');
         playSound('click.mp4');
         showToast(fbT('发布成功', 'Posted'), 'complete');
         loadCommunity(true);
