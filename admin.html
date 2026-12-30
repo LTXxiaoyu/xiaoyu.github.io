@@ -221,10 +221,10 @@ button{font-family:inherit;}
     <div class="field">
       <label>封禁原因</label>
       <div class="custom-select">
-        <div class="select-box" onclick="toggleAdmDropdown(event,'banReasonDropdown')"><span id="banReasonLabel">1. 多次发布无用信息</span><span class="arrow">▾</span></div>
+        <div class="select-box" onclick="toggleAdmDropdown(event,'banReasonDropdown')"><span id="banReasonLabel">多次发布无用信息</span><span class="arrow">▾</span></div>
         <div class="select-dropdown" id="banReasonDropdown">
-          <div class="select-item" data-reason="1" onclick="selectBanReason('1','1. 多次发布无用信息')">1. 多次发布无用信息</div>
-          <div class="select-item" data-reason="2" onclick="selectBanReason('2','2. 发布色情内容')">2. 发布色情内容</div>
+          <div class="select-item" data-reason="1" onclick="selectBanReason('1','多次发布无用信息')">多次发布无用信息</div>
+          <div class="select-item" data-reason="2" onclick="selectBanReason('2','发布色情内容')">发布色情内容</div>
         </div>
       </div>
     </div>
@@ -422,6 +422,7 @@ function openDetail(it) {
   html += '</div>';
   html += '<div class="reply-input-wrap"><textarea class="reply-box" id="replyInput" maxlength="5000" placeholder="输入回复内容…"></textarea>';
   html += '<div class="detail-actions"><button class="btn" id="replyBtn" onclick="submitReply()">回复</button>';
+  html += '<button class="btn ban" onclick="deleteFeedback()">删除反馈</button>';
   if (Number(it.banned)) html += '<button class="btn ghost" id="banBtn" onclick="unbanDevice()">解封设备</button>';
   else if (it.deviceId) html += '<button class="btn ban" id="banBtn" onclick="openBanModal(\'' + esc(it.deviceId).replace(/'/g, "\\'") + '\')">封禁设备</button>';
   html += '<span class="msg-line" id="detailMsg"></span></div></div>';
@@ -485,6 +486,15 @@ async function submitReply() {
     if (msg) { msg.className = 'msg-line err'; msg.textContent = '回复失败：' + e.message; }
     btn.disabled = false;
   }
+}
+async function deleteFeedback() {
+  if (!currentItem) return;
+  if (!confirm('确定删除这条反馈吗？删除后不可恢复。')) return;
+  try {
+    await api('/api/admin/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delete', id: currentItem.id }) });
+    showToast('已删除反馈');
+    showView('list');
+  } catch (e) { showToast('删除失败：' + e.message); }
 }
 async function deletePlayerComment(id) {
   if (!confirm('确定删除这条玩家回复吗？')) return;
