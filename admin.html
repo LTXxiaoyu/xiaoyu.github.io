@@ -10,10 +10,9 @@
 body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;}
 button{font-family:inherit;}
 .hidden{display:none !important;}
-/* 登录 */
 #loginView{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
 .login-box{width:100%;max-width:430px;text-align:center;padding:20px 10px;}
-.login-title{font-size:28px;font-weight:800;color:#1f2937;margin:0 0 30px;letter-spacing:.5px;}
+.login-title{font-size:30px;font-weight:800;color:#1f2937;margin:0 0 30px;letter-spacing:.5px;}
 .login-input{width:100%;height:48px;border:1px solid #d8e3ef;border-radius:12px;background:#fff;color:#1f2937;font-size:15px;padding:0 14px;outline:none;margin-bottom:14px;}
 .login-input:focus{border-color:var(--primary);}
 .login-remember{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-bottom:18px;cursor:pointer;user-select:none;}
@@ -22,10 +21,9 @@ button{font-family:inherit;}
 .login-btn[disabled]{opacity:.45;cursor:default;box-shadow:none;}
 .login-msg{min-height:20px;margin-top:12px;font-size:13px;color:var(--muted);}
 .login-msg.err{color:var(--danger);}
-/* 主界面 */
 #mainView{min-height:100vh;}
 .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 22px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);}
-.topbar-title{font-size:17px;font-weight:800;margin:0 10px 0 0;white-space:nowrap;}
+.topbar-title{font-size:18px;font-weight:800;margin:0 10px 0 0;white-space:nowrap;}
 .search-wrap{display:flex;align-items:center;gap:0;flex:1;min-width:220px;max-width:520px;}
 .search-input{flex:1;min-width:0;height:38px;border:1px solid #d8e3ef;border-radius:10px 0 0 10px;padding:0 12px;font-size:13px;outline:none;background:#fff;color:var(--text);}
 .search-input:focus{border-color:var(--primary);}
@@ -52,7 +50,6 @@ button{font-family:inherit;}
 .empty{text-align:center;padding:42px 14px;color:var(--muted);}
 .msg-line{font-size:12px;color:var(--muted);margin:8px 0;min-height:18px;}
 .msg-line.err{color:var(--danger);}
-/* 详情 */
 .detail-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;}
 .back-btn{display:inline-flex;align-items:center;gap:4px;border:none;background:none;color:#2563eb;font-size:14px;font-weight:700;cursor:pointer;padding:0;margin-bottom:14px;}
 .detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);}
@@ -61,9 +58,16 @@ button{font-family:inherit;}
 .detail-type{font-size:13px;color:#334155;margin-top:4px;}
 .detail-content{font-size:14px;line-height:1.8;color:#334155;white-space:pre-wrap;word-break:break-word;margin:16px 0;}
 .contact-row{font-size:13px;color:#475569;margin:8px 0;word-break:break-all;}
-.atts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
-.att-btn{border:1px solid #d7e8ff;background:#eef6ff;color:#2563eb;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;word-break:break-all;}
-.att-btn:hover{background:#e0efff;}
+.atts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:flex-start;}
+.att-img-wrap{display:inline-block;border:1px solid #d7e8ff;border-radius:10px;overflow:hidden;background:#fff;line-height:0;}
+.att-img{display:block;width:150px;height:150px;object-fit:cover;background:#f1f5f9;}
+.att-logbox{width:100%;border:1px solid #d7e8ff;border-radius:10px;overflow:hidden;background:#fff;}
+.att-loghead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:#f5f9ff;border-bottom:1px solid #e5edf7;}
+.att-logname{font-size:12px;color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.att-dl-btn{width:30px;height:30px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;color:#2563eb;border-radius:7px;border:none;background:none;cursor:pointer;}
+.att-dl-btn:hover{background:#e0efff;}
+.att-logpre{margin:0;padding:9px 11px;max-height:200px;overflow:auto;font-size:11.5px;line-height:1.55;color:#334155;white-space:pre-wrap;word-break:break-word;font-family:Consolas,Menlo,monospace;background:#fbfdff;}
+.att-log-hint{font-size:11.5px;color:#94a3b8;padding:8px 11px;}
 .reply-box-item{margin-top:12px;padding:10px 12px;background:#eef6ff;border-left:3px solid var(--primary);border-radius:0 10px 10px 0;}
 .reply-head{font-size:12px;font-weight:700;color:#2563eb;margin-bottom:4px;}
 .reply-body{font-size:13px;line-height:1.7;color:#334155;white-space:pre-wrap;word-break:break-word;}
@@ -77,23 +81,61 @@ button{font-family:inherit;}
 .btn.ban{background:#fee2e2;color:#b91c1c;}
 .btn.ban:hover{background:#fecaca;}
 .btn.ghost{background:#eef6ff;color:#2563eb;}
-/* 说明 */
+.btn.small{padding:5px 10px;font-size:12px;}
+.comments-block{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);}
+.comments-title{font-size:15px;font-weight:800;margin-bottom:10px;}
+.comment-row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #f0f4fa;}
+.comment-row:last-child{border-bottom:none;}
+.avatar{width:32px;height:32px;border-radius:50%;overflow:hidden;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:#e8f2fc;color:#2563eb;font-size:13px;font-weight:700;}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+.comment-main{flex:1;min-width:0;}
+.comment-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;}
+.comment-name{font-weight:700;color:#334155;}
+.comment-time{color:var(--muted);}
+.comment-body{font-size:13px;line-height:1.7;color:#334155;white-space:pre-wrap;word-break:break-word;margin-top:3px;}
+.comment-actions{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;}
+.user-row{display:flex;align-items:center;gap:8px;margin-top:10px;}
+.user-name{font-size:13px;font-weight:700;color:#334155;}
 .explain-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;max-width:760px;margin:0 auto;}
 .explain-sample{font-family:Consolas,Menlo,monospace;font-size:24px;font-weight:800;text-align:center;color:#1f2937;margin:8px 0 22px;letter-spacing:2px;word-break:break-all;}
 .explain-row{display:flex;gap:14px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);}
 .explain-key{font-family:Consolas,Menlo,monospace;font-weight:800;color:#2563eb;min-width:90px;font-size:15px;}
 .explain-val{font-size:13px;line-height:1.75;color:#475569;}
+.post-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;}
+.post-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;}
+.post-content{font-size:14px;line-height:1.75;margin:8px 0;white-space:pre-wrap;word-break:break-word;}
+.post-meta{font-size:12px;color:var(--muted);}
+.modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:1000;}
+.modal-mask.open{display:flex;}
+.modal-box{position:relative;width:100%;max-width:560px;background:#fff;border-radius:16px;padding:22px 20px 16px;box-shadow:0 18px 50px rgba(0,0,0,.25);}
+.modal-title{font-size:18px;font-weight:800;color:#1f2937;margin-bottom:12px;}
+.modal-x{position:absolute;top:10px;right:10px;width:30px;height:30px;border:none;background:transparent;color:#94a3b8;font-size:22px;cursor:pointer;border-radius:8px;}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+.field label{font-size:13px;font-weight:700;color:#334155;}
+.custom-select{position:relative;}
+.select-box{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid #d0d7de;border-radius:9px;background:#fff;cursor:pointer;font-size:14px;user-select:none;}
+.select-box.open{border-color:var(--primary);}
+.select-box .arrow{font-size:12px;color:#64748b;}
+.select-dropdown{position:absolute;left:0;right:0;top:calc(100% + 5px);background:#fff;border:1px solid #d0d7de;border-radius:9px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:none;z-index:20;overflow:hidden;}
+.select-dropdown.open{display:block;}
+.select-item{padding:9px 12px;font-size:13px;cursor:pointer;}
+.select-item:hover{background:#f0f6fc;}
+.select-item.active{color:#2563eb;font-weight:700;}
+.modal-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;}
+.modal-btn{border:1px solid #d8e3ef;background:#fff;color:#475569;border-radius:9px;padding:9px 18px;font-size:13px;font-weight:600;cursor:pointer;}
+.modal-btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;}
+.toast{position:fixed;top:20px;right:20px;z-index:9999;background:#1f2937;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.2);max-width:80vw;}
 @media (max-width:760px){
   .ticket-row{grid-template-columns:1fr;gap:4px;}
   .ticket-time{text-align:left;}
   .detail-meta{text-align:left;}
   .topbar{padding:12px;}
   .topbar-title{width:100%;}
+  .att-img{width:110px;height:110px;}
 }
 </style>
 </head>
 <body>
-
 <div id="loginView">
   <div class="login-box">
     <h1 class="login-title">XYCL启动器反馈管理</h1>
@@ -111,6 +153,7 @@ button{font-family:inherit;}
       <input class="search-input" id="searchInput" placeholder="搜索工单编号" onkeydown="if(event.key==='Enter')searchTicket()">
       <button class="search-btn" onclick="searchTicket()">搜索</button>
     </div>
+    <button class="top-btn" onclick="openCommunityView()">社区管理</button>
     <button class="top-btn" onclick="openExplain()">工单编号说明</button>
     <button class="top-btn" onclick="logout()">退出</button>
   </div>
@@ -126,11 +169,9 @@ button{font-family:inherit;}
       <div id="listBox" class="list-box"></div>
       <div class="msg-line" id="listMsg"></div>
     </div>
-
     <div id="detailView" class="hidden">
       <div class="detail-card" id="detailCard"></div>
     </div>
-
     <div id="explainView" class="hidden">
       <div class="explain-card">
         <button class="back-btn" onclick="showView('list')">‹ 返回</button>
@@ -144,23 +185,84 @@ button{font-family:inherit;}
         <div class="explain-row"><div class="explain-key">示例</div><div class="explain-val">20261226B36 表示：2026 年 12 月 26 日提交的第 36 个 Bug 类反馈工单。</div></div>
       </div>
     </div>
+    <div id="communityView" class="hidden">
+      <div class="section-head">
+        <div><h2 class="section-title">社区管理</h2><div class="section-sub" id="commSub"></div></div>
+        <button class="top-btn" onclick="showView('list')">‹ 返回反馈列表</button>
+      </div>
+      <div id="commAdminList"></div>
+      <div class="msg-line" id="commAdminMsg"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-mask" id="banModal">
+  <div class="modal-box">
+    <button class="modal-x" onclick="closeBanModal()">&times;</button>
+    <div class="modal-title">封禁设备</div>
+    <div class="field">
+      <label>封禁时长</label>
+      <div class="custom-select">
+        <div class="select-box" onclick="toggleAdmDropdown(event,'banDaysDropdown')"><span id="banDaysLabel">3天</span><span class="arrow">▾</span></div>
+        <div class="select-dropdown" id="banDaysDropdown">
+          <div class="select-item" data-days="3" onclick="selectBanDays('3','3天')">3天</div>
+          <div class="select-item" data-days="7" onclick="selectBanDays('7','7天')">7天</div>
+          <div class="select-item" data-days="15" onclick="selectBanDays('15','15天')">15天</div>
+          <div class="select-item" data-days="30" onclick="selectBanDays('30','30天')">30天</div>
+          <div class="select-item" data-days="90" onclick="selectBanDays('90','90天')">90天</div>
+          <div class="select-item" data-days="180" onclick="selectBanDays('180','180天')">180天</div>
+          <div class="select-item" data-days="365" onclick="selectBanDays('365','365天')">365天</div>
+          <div class="select-item" data-days="1865" onclick="selectBanDays('1865','1865天')">1865天</div>
+          <div class="select-item" data-days="3650" onclick="selectBanDays('3650','3650天')">3650天</div>
+          <div class="select-item" data-days="0" onclick="selectBanDays('0','永久')">永久</div>
+        </div>
+      </div>
+    </div>
+    <div class="field">
+      <label>封禁原因</label>
+      <div class="custom-select">
+        <div class="select-box" onclick="toggleAdmDropdown(event,'banReasonDropdown')"><span id="banReasonLabel">1. 多次发布无用信息</span><span class="arrow">▾</span></div>
+        <div class="select-dropdown" id="banReasonDropdown">
+          <div class="select-item" data-reason="1" onclick="selectBanReason('1','1. 多次发布无用信息')">1. 多次发布无用信息</div>
+          <div class="select-item" data-reason="2" onclick="selectBanReason('2','2. 发布色情内容')">2. 发布色情内容</div>
+        </div>
+      </div>
+    </div>
+    <div class="msg-line" id="banModalMsg"></div>
+    <div class="modal-foot">
+      <button class="modal-btn" onclick="closeBanModal()">取消</button>
+      <button class="modal-btn primary" id="banConfirmBtn" onclick="confirmBan()">确定封禁</button>
+    </div>
   </div>
 </div>
 
 <script>
 const API = 'https://fb.xycl.de5.net';
+const DL_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>';
 let token = '';
 let items = [];
 let currentItem = null;
 let loading = false;
+let adminUrls = [];
+let banTargetDevice = '';
+let banDays = '3';
+let banReason = '1';
 function $(id) { return document.getElementById(id); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
 function fmtTime(ts) { try { return new Date(ts).toLocaleString('zh-CN', { hour12: false }); } catch (e) { return ''; } }
-function optionText(opt) {
-  var map = { official_bug: '官网Bug反馈', android_bug: '安卓端Bug反馈', android_suggestion: '安卓端意见反馈' };
-  return map[opt] || '';
-}
+function optionText(opt) { var map = { official_bug: '官网Bug反馈', android_bug: '安卓端Bug反馈', android_suggestion: '安卓端意见反馈' }; return map[opt] || ''; }
 function categoryText(cat) { return cat === 'bug' ? 'Bug类型反馈' : (cat === 'suggestion' ? '意见类型反馈' : ''); }
+function avatarHtml(user) {
+  var name = (user && user.nickname) ? user.nickname : '匿名玩家';
+  var av = (user && user.avatar && /^data:image\//.test(user.avatar)) ? user.avatar : '';
+  if (av) return '<span class="avatar"><img src="' + esc(av) + '" alt=""></span>';
+  return '<span class="avatar">' + esc(name.slice(0, 1)) + '</span>';
+}
+function revokeAdminUrls() { adminUrls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} }); adminUrls = []; }
+function showToast(msg) {
+  var el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el);
+  setTimeout(function () { el.remove(); }, 2800);
+}
 function saveToken() {
   try {
     if ($('rememberToken').checked) { localStorage.setItem('xyAdminToken', token); sessionStorage.removeItem('xyAdminToken'); }
@@ -168,16 +270,15 @@ function saveToken() {
   } catch (e) {}
 }
 function loadSavedToken() {
+  var t = '';
   try {
-    var t = localStorage.getItem('xyAdminToken') || sessionStorage.getItem('xyAdminToken') || '';
+    t = localStorage.getItem('xyAdminToken') || sessionStorage.getItem('xyAdminToken') || '';
     if (t) { $('tokenInput').value = t; $('rememberToken').checked = !!localStorage.getItem('xyAdminToken'); }
   } catch (e) {}
+  token = t;
   updateEnterBtn();
 }
-function updateEnterBtn() {
-  var v = ($('tokenInput').value || '').trim();
-  $('enterBtn').disabled = !v;
-}
+function updateEnterBtn() { var v = ($('tokenInput').value || '').trim(); $('enterBtn').disabled = !v; }
 $('tokenInput').addEventListener('input', function () { $('loginMsg').textContent = ''; $('loginMsg').className = 'login-msg'; updateEnterBtn(); });
 $('tokenInput').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !$('enterBtn').disabled) enterAdmin(); });
 async function api(path, opts) {
@@ -197,10 +298,18 @@ function showView(view) {
   $('listView').classList.toggle('hidden', view !== 'list');
   $('detailView').classList.toggle('hidden', view !== 'detail');
   $('explainView').classList.toggle('hidden', view !== 'explain');
+  $('communityView').classList.toggle('hidden', view !== 'community');
   if (view === 'list') { currentItem = null; $('searchInput').value = ''; loadList(); }
-  if (view === 'explain') { currentItem = null; }
+  if (view === 'explain') currentItem = null;
+  if (view === 'community') loadAdminCommunity();
 }
-async function enterAdmin() {
+function showViewOnly(view) {
+  $('listView').classList.toggle('hidden', view !== 'list');
+  $('detailView').classList.toggle('hidden', view !== 'detail');
+  $('explainView').classList.toggle('hidden', view !== 'explain');
+  $('communityView').classList.toggle('hidden', view !== 'community');
+}
+async function enterAdmin(auto) {
   var v = ($('tokenInput').value || '').trim();
   if (!v) return;
   token = v;
@@ -220,19 +329,19 @@ async function enterAdmin() {
     $('loginMsg').className = 'login-msg err';
     $('loginMsg').textContent = e.status === 401 ? '密码错误，请重试' : ('进入失败：' + e.message);
     $('enterBtn').disabled = false;
-    if (e.status === 401) { try { localStorage.removeItem('xyAdminToken'); sessionStorage.removeItem('xyAdminToken'); } catch (er) {} }
+    if (e.status === 401) {
+      try { localStorage.removeItem('xyAdminToken'); sessionStorage.removeItem('xyAdminToken'); } catch (er) {}
+      $('mainView').classList.add('hidden'); $('loginView').classList.remove('hidden');
+      token = '';
+    }
   }
 }
 function logout() {
   token = ''; items = []; currentItem = null;
   try { localStorage.removeItem('xyAdminToken'); sessionStorage.removeItem('xyAdminToken'); } catch (e) {}
-  $('tokenInput').value = '';
-  $('enterBtn').disabled = true;
-  $('mainView').classList.add('hidden');
-  $('loginView').classList.remove('hidden');
-  closeExplain();
-  $('loginMsg').className = 'login-msg';
-  $('loginMsg').textContent = '';
+  $('tokenInput').value = ''; $('enterBtn').disabled = true;
+  $('mainView').classList.add('hidden'); $('loginView').classList.remove('hidden');
+  $('loginMsg').className = 'login-msg'; $('loginMsg').textContent = '';
 }
 async function loadList() {
   if (loading) return;
@@ -260,84 +369,183 @@ function renderList() {
     var badges = '';
     if (Number(it.banned)) badges += '<span class="tiny-badge banned">已封禁设备</span>';
     if (!Number(it.visible)) badges += '<span class="tiny-badge">已隐藏</span>';
+    var user = it.user ? it.user.nickname : '';
     return '<div class="ticket-row" onclick="openDetailById(' + id + ')">' +
       '<div><div class="ticket-no">' + esc(it.ticket || '') + '</div><div class="ticket-badges">' + badges + '</div></div>' +
-      '<div class="ticket-type">' + esc(type) + '</div>' +
+      '<div class="ticket-type">' + esc(type) + (user ? '<br>' + esc(user) : '') + '</div>' +
       '<div class="ticket-content">' + esc(it.content || '') + '</div>' +
-      '<div class="ticket-time">' + esc(fmtTime(it.createdAt)) + '</div>' +
-      '</div>';
+      '<div class="ticket-time">' + esc(fmtTime(it.createdAt)) + '</div></div>';
   }).join('');
 }
 function openDetailById(id) {
   var it = items.filter(function (x) { return Number(x.id) === Number(id); })[0];
-  if (!it) return;
-  openDetail(it);
+  if (it) openDetail(it);
 }
-function attButtons(atts) {
+function attHtml(atts) {
   if (!atts || !atts.length) return '';
   return '<div class="atts">' + atts.map(function (a) {
-    var icon = a.kind === 'image' ? '🖼' : '📄';
+    var id = Number(a.id), name = a.filename || 'file';
+    if (a.kind === 'image') {
+      return '<span class="att-img-wrap"><img class="att-img" data-adm-img="' + id + '" data-adm-name="' + esc(name) + '" alt="' + esc(name) + '"></span>';
+    }
     var kb = a.size ? ' (' + Math.max(1, Math.round(a.size / 1024)) + ' KB)' : '';
-    return '<button class="att-btn" onclick="openAtt(' + Number(a.id) + ',\'' + esc(a.filename || 'file').replace(/'/g, "\\'") + '\',\'' + esc(a.kind || '') + '\')">' + icon + ' ' + esc(a.filename || 'file') + kb + '</button>';
+    return '<div class="att-logbox" data-att-id="' + id + '" data-att-mime="' + esc(a.mime || '') + '" data-att-name="' + esc(name) + '">' +
+      '<div class="att-loghead"><span class="att-logname">' + esc(name) + kb + '</span><button class="att-dl-btn" onclick="downloadAdminAtt(' + id + ',\'' + esc(name).replace(/'/g, "\\'") + '\')" title="下载">' + DL_SVG + '</button></div>' +
+      '<pre class="att-logpre" data-adm-log="' + id + '" data-adm-mime="' + esc(a.mime || '') + '" data-adm-name="' + esc(name) + '">正在加载预览…</pre></div>';
   }).join('') + '</div>';
 }
 function openDetail(it) {
+  revokeAdminUrls();
   currentItem = it;
   var type = optionText(it.option) || categoryText(it.category) || '';
   var html = '<button class="back-btn" onclick="showView(\'list\')">‹ 返回</button>';
   html += '<div class="detail-head"><div><div class="detail-ticket">' + esc(it.ticket || '') + '</div><div class="detail-type">' + esc(type) + '</div></div>';
-  html += '<div class="detail-meta">' + esc(fmtTime(it.createdAt)) + (Number(it.banned) ? '<br><span class="tiny-badge banned">该设备已封禁</span>' : '') + '</div></div>';
+  html += '<div class="detail-meta">' + esc(fmtTime(it.createdAt)) + (Number(it.banned) ? '<br><span class="tiny-badge banned">该设备已封禁</span>' : '') + (it.ban && it.ban.until ? '<br>解封时间：' + esc(fmtTime(it.ban.until)) : '') + '</div></div>';
+  if (it.user) html += '<div class="user-row">' + avatarHtml(it.user) + '<span class="user-name">' + esc(it.user.nickname) + '</span></div>';
   if (it.contact) html += '<div class="contact-row"><b>联系方式：</b>' + esc(it.contact) + '</div>';
   html += '<div class="detail-content">' + esc(it.content || '') + '</div>';
-  html += attButtons(it.attachments);
+  html += attHtml(it.attachments);
   (it.replies || []).forEach(function (r) {
-    html += '<div class="reply-box-item"><div class="reply-head">' + esc(r.author === 'admin' ? '作者回复' : r.author) + ' · ' + esc(fmtTime(r.createdAt)) + '</div><div class="reply-body">' + esc(r.content) + '</div>' + attButtons(r.attachments) + '</div>';
+    html += '<div class="reply-box-item"><div class="reply-head">' + esc(r.author === 'admin' ? '作者回复' : r.author) + ' · ' + esc(fmtTime(r.createdAt)) + '</div><div class="reply-body">' + esc(r.content) + '</div>' + attHtml(r.attachments) + '</div>';
   });
+  var comments = it.comments || [];
+  html += '<div class="comments-block"><div class="comments-title">玩家回复（' + comments.length + '）</div>';
+  if (!comments.length) html += '<div class="msg-line">暂无玩家回复</div>';
+  comments.forEach(function (c) {
+    var cid = Number(c.id);
+    var device = c.deviceId || '';
+    html += '<div class="comment-row">' + avatarHtml(c.user) + '<div class="comment-main"><div class="comment-head"><span class="comment-name">' + esc((c.user && c.user.nickname) || '匿名玩家') + '</span><span class="comment-time">' + esc(fmtTime(c.createdAt)) + '</span></div><div class="comment-body">' + esc(c.content) + '</div><div class="comment-actions">' +
+      '<button class="btn ghost small" onclick="deletePlayerComment(' + cid + ')">删除回复</button>' +
+      (device ? '<button class="btn ban small" onclick="openBanModal(\'' + esc(device).replace(/'/g, "\\'") + '\')">封禁设备</button>' : '') +
+      '</div></div></div>';
+  });
+  html += '</div>';
   html += '<div class="reply-input-wrap"><textarea class="reply-box" id="replyInput" maxlength="5000" placeholder="输入回复内容…"></textarea>';
   html += '<div class="detail-actions"><button class="btn" id="replyBtn" onclick="submitReply()">回复</button>';
-  if (Number(it.banned)) html += '<button class="btn ghost" id="banBtn" onclick="banDevice(\'unban\')">解封设备</button>';
-  else html += '<button class="btn ban" id="banBtn" onclick="banDevice(\'ban\')">封禁</button>';
+  if (Number(it.banned)) html += '<button class="btn ghost" id="banBtn" onclick="unbanDevice()">解封设备</button>';
+  else if (it.deviceId) html += '<button class="btn ban" id="banBtn" onclick="openBanModal(\'' + esc(it.deviceId).replace(/'/g, "\\'") + '\')">封禁设备</button>';
   html += '<span class="msg-line" id="detailMsg"></span></div></div>';
   $('detailCard').innerHTML = html;
   showViewOnly('detail');
+  hydrateAdminAtts($('detailCard'));
 }
-function showViewOnly(view) {
-  $('listView').classList.toggle('hidden', view !== 'list');
-  $('detailView').classList.toggle('hidden', view !== 'detail');
-  $('explainView').classList.toggle('hidden', view !== 'explain');
+async function fetchAdminAtt(id) {
+  var res = await fetch(API + '/api/attachment/' + encodeURIComponent(id), { headers: { 'Authorization': 'Bearer ' + token } });
+  if (!res.ok) throw new Error('读取附件失败 (' + res.status + ')');
+  return res.blob();
+}
+function hydrateAdminAtts(root) {
+  if (!root) return;
+  root.querySelectorAll('img[data-adm-img]').forEach(function (img) {
+    var id = img.getAttribute('data-adm-img');
+    fetchAdminAtt(id).then(function (blob) {
+      var u = URL.createObjectURL(blob); adminUrls.push(u); img.src = u;
+    }).catch(function () { img.alt = '图片加载失败'; });
+  });
+  root.querySelectorAll('pre[data-adm-log]').forEach(function (pre) {
+    var id = pre.getAttribute('data-adm-log');
+    var mime = pre.getAttribute('data-adm-mime') || '';
+    var name = pre.getAttribute('data-adm-name') || '';
+    var previewable = /^text\//i.test(mime) || /json/i.test(mime) || /\.(txt|log|text|json|xml|yml|yaml|md|csv|properties|conf|ini)$/i.test(name);
+    if (!previewable) { pre.textContent = '该文件不是文本格式，无法预览，请点击右上角下载图标下载查看。'; return; }
+    fetchAdminAtt(id).then(function (blob) { return blob.text(); }).then(function (txt) {
+      if (txt.length > 30000) txt = txt.slice(0, 30000) + '\n…';
+      pre.textContent = txt || '（空文件）';
+    }).catch(function () { pre.textContent = '日志预览加载失败'; });
+  });
+}
+async function downloadAdminAtt(id, name) {
+  try {
+    var blob = await fetchAdminAtt(id);
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a'); a.href = url; a.download = name || 'file';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+  } catch (e) { showToast('附件下载失败：' + e.message); }
+}
+async function reloadCurrent() {
+  if (!currentItem) return;
+  try {
+    var data = await api('/api/admin/feedback?ticket=' + encodeURIComponent(currentItem.ticket || ''), { cache: 'no-store' });
+    var list = data.items || [];
+    if (list.length) { currentItem = list[0]; openDetail(currentItem); }
+  } catch (e) { showToast('刷新失败：' + e.message); }
 }
 async function submitReply() {
   if (!currentItem) return;
-  var ta = $('replyInput');
-  var content = ta ? ta.value.trim() : '';
-  var msg = $('detailMsg');
+  var ta = $('replyInput'), content = ta ? ta.value.trim() : '', msg = $('detailMsg');
   if (!content) { if (msg) { msg.className = 'msg-line err'; msg.textContent = '请输入回复内容'; } return; }
-  var btn = $('replyBtn');
-  btn.disabled = true;
+  var btn = $('replyBtn'); btn.disabled = true;
   if (msg) { msg.className = 'msg-line'; msg.textContent = '正在发送…'; }
   try {
     await api('/api/admin/reply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ feedbackId: currentItem.id, content: content }) });
-    if (msg) { msg.className = 'msg-line'; msg.textContent = '回复成功'; }
+    showToast('回复成功');
     showView('list');
   } catch (e) {
     if (msg) { msg.className = 'msg-line err'; msg.textContent = '回复失败：' + e.message; }
     btn.disabled = false;
   }
 }
-async function banDevice(action) {
-  if (!currentItem) return;
-  var txt = action === 'ban' ? '确定封禁该反馈对应的设备吗？封禁后该设备将无法再提交反馈。' : '确定解封该设备吗？';
-  if (!confirm(txt)) return;
-  var msg = $('detailMsg');
+async function deletePlayerComment(id) {
+  if (!confirm('确定删除这条玩家回复吗？')) return;
   try {
-    await api('/api/admin/feedback', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: currentItem.id, action: action }) });
-    currentItem.banned = action === 'ban';
-    if (msg) { msg.className = 'msg-line'; msg.textContent = action === 'ban' ? '已封禁该设备' : '已解封该设备'; }
-    loadList();
-    openDetail(currentItem);
+    await api('/api/admin/comment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id }) });
+    showToast('已删除回复');
+    reloadCurrent();
+  } catch (e) { showToast('删除失败：' + e.message); }
+}
+async function unbanDevice() {
+  if (!currentItem || !currentItem.deviceId) return;
+  if (!confirm('确定解封该设备吗？')) return;
+  try {
+    await api('/api/admin/ban', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: currentItem.deviceId, action: 'unban' }) });
+    showToast('已解封设备');
+    reloadCurrent();
+  } catch (e) { showToast('解封失败：' + e.message); }
+}
+function toggleAdmDropdown(ev, id) {
+  ev.stopPropagation();
+  var dd = $(id);
+  var isOpen = dd.classList.contains('open');
+  document.querySelectorAll('.select-dropdown').forEach(function (el) { el.classList.remove('open'); });
+  document.querySelectorAll('.select-box').forEach(function (el) { el.classList.remove('open'); });
+  if (!isOpen) { dd.classList.add('open'); dd.previousElementSibling.classList.add('open'); }
+}
+document.addEventListener('click', function () {
+  document.querySelectorAll('.select-dropdown').forEach(function (el) { el.classList.remove('open'); });
+  document.querySelectorAll('.select-box').forEach(function (el) { el.classList.remove('open'); });
+});
+function selectBanDays(days, label) {
+  banDays = days; $('banDaysLabel').textContent = label;
+  document.querySelectorAll('#banDaysDropdown .select-item').forEach(function (el) { el.classList.toggle('active', el.getAttribute('data-days') === days); });
+  document.querySelectorAll('.select-dropdown').forEach(function (el) { el.classList.remove('open'); });
+  document.querySelectorAll('.select-box').forEach(function (el) { el.classList.remove('open'); });
+}
+function selectBanReason(reason, label) {
+  banReason = reason; $('banReasonLabel').textContent = label;
+  document.querySelectorAll('#banReasonDropdown .select-item').forEach(function (el) { el.classList.toggle('active', el.getAttribute('data-reason') === reason); });
+  document.querySelectorAll('.select-dropdown').forEach(function (el) { el.classList.remove('open'); });
+  document.querySelectorAll('.select-box').forEach(function (el) { el.classList.remove('open'); });
+}
+function openBanModal(device) {
+  banTargetDevice = device || '';
+  if (!banTargetDevice) { showToast('缺少设备标识'); return; }
+  $('banModalMsg').textContent = '';
+  $('banModal').classList.add('open');
+}
+function closeBanModal() { $('banModal').classList.remove('open'); }
+async function confirmBan() {
+  if (!banTargetDevice) return;
+  var btn = $('banConfirmBtn'); btn.disabled = true;
+  $('banModalMsg').textContent = '正在封禁…';
+  try {
+    await api('/api/admin/ban', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: banTargetDevice, days: Number(banDays), reasonCode: Number(banReason) }) });
+    closeBanModal();
+    showToast('已封禁该设备');
+    reloadCurrent();
   } catch (e) {
-    if (msg) { msg.className = 'msg-line err'; msg.textContent = '操作失败：' + e.message; }
-  }
+    $('banModalMsg').textContent = '封禁失败：' + e.message;
+  } finally { btn.disabled = false; }
 }
 async function searchTicket() {
   var q = ($('searchInput').value || '').trim();
@@ -347,38 +555,55 @@ async function searchTicket() {
     var data = await api('/api/admin/feedback?ticket=' + encodeURIComponent(q), { cache: 'no-store' });
     var list = data.items || [];
     if (!list.length) { $('listMsg').textContent = '未找到该工单：' + q; return; }
+    showViewOnly('detail');
     openDetail(list[0]);
   } catch (e) {
     $('listMsg').textContent = '搜索失败：' + e.message;
     if (e.status === 401) logout();
   }
 }
-function openExplain() {
-  currentItem = null;
-  showViewOnly('explain');
-}
-function closeExplain() { showViewOnly('list'); }
-async function openAtt(id, name, kind) {
+function openExplain() { currentItem = null; showViewOnly('explain'); }
+function openCommunityView() { showViewOnly('community'); loadAdminCommunity(); }
+async function loadAdminCommunity() {
+  $('commAdminMsg').textContent = '正在加载…';
+  $('commAdminList').innerHTML = '';
   try {
-    var res = await fetch(API + '/api/attachment/' + encodeURIComponent(id), { headers: { 'Authorization': 'Bearer ' + token } });
-    if (!res.ok) throw new Error('读取附件失败 (' + res.status + ')');
-    var blob = await res.blob();
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = name || 'file';
-    if (kind === 'image') { a.target = '_blank'; a.rel = 'noopener'; }
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-  } catch (e) { showToast('附件打开失败：' + e.message); }
+    var data = await api('/api/admin/community', { cache: 'no-store' });
+    var posts = data.posts || [];
+    $('commSub').textContent = '共 ' + posts.length + ' 条帖子';
+    if (!posts.length) { $('commAdminList').innerHTML = '<div class="empty">还没有社区帖子。</div>'; $('commAdminMsg').textContent = ''; return; }
+    $('commAdminList').innerHTML = posts.map(function (p) {
+      var comments = p.comments || [];
+      var html = '<div class="post-card"><div class="post-head"><div class="user-row" style="margin:0;">' + avatarHtml(p.user) + '<span class="user-name">' + esc((p.user && p.user.nickname) || '匿名玩家') + '</span></div><button class="btn ban small" onclick="deleteCommunityPost(' + Number(p.id) + ')">删除帖子</button></div>';
+      html += '<div class="post-content">' + esc(p.content || '') + '</div>';
+      html += '<div class="post-meta">' + esc(fmtTime(p.createdAt)) + ' · 赞 ' + Number(p.likes || 0) + ' · 评论 ' + comments.length + '</div>';
+      comments.forEach(function (c) {
+        html += '<div class="comment-row"><div class="comment-main"><div class="comment-head"><span class="comment-name">' + esc((c.user && c.user.nickname) || '匿名玩家') + '</span><span class="comment-time">' + esc(fmtTime(c.createdAt)) + '</span></div><div class="comment-body">' + esc(c.content || '') + '</div><div class="comment-actions"><button class="btn ghost small" onclick="deleteCommunityComment(' + Number(c.id) + ')">删除评论</button>' + (c.deviceId ? '<button class="btn ban small" onclick="openBanModal(\'' + esc(c.deviceId).replace(/'/g, "\\'") + '\')">封禁设备</button>' : '') + '</div></div></div>';
+      });
+      return html + '</div>';
+    }).join('');
+    $('commAdminMsg').textContent = '';
+  } catch (e) {
+    $('commAdminMsg').textContent = '加载失败：' + e.message;
+    if (e.status === 401) logout();
+  }
 }
-function showToast(msg) {
-  var el = document.createElement('div');
-  el.textContent = msg;
-  el.style.cssText = 'position:fixed;top:20px;right:20px;z-index:9999;background:#1f2937;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;box-shadow:0 8px 20px rgba(0,0,0,.2);';
-  document.body.appendChild(el);
-  setTimeout(function () { el.remove(); }, 2800);
+async function deleteCommunityPost(id) {
+  if (!confirm('确定删除这条帖子及其评论吗？')) return;
+  try {
+    await api('/api/admin/community', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delete_post', id: id }) });
+    showToast('已删除帖子'); loadAdminCommunity();
+  } catch (e) { showToast('删除失败：' + e.message); }
+}
+async function deleteCommunityComment(id) {
+  if (!confirm('确定删除这条评论吗？')) return;
+  try {
+    await api('/api/admin/community', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'delete_comment', id: id }) });
+    showToast('已删除评论'); loadAdminCommunity();
+  } catch (e) { showToast('删除失败：' + e.message); }
 }
 loadSavedToken();
+if (token) enterAdmin(true);
 </script>
 </body>
 </html>
