@@ -1779,7 +1779,7 @@ function fbAttHtml(atts, opts) {
     opts = opts || {};
     var html = '<div class="fb-attachments">';
     atts.forEach(function (a) {
-        var url = FEEDBACK_API + '/api/attachment/' + encodeURIComponent(a.id);
+        var url = FEEDBACK_API + (opts.community ? '/api/community-attachment/' : '/api/attachment/') + encodeURIComponent(a.id);
         if (a.kind === 'image') {
             html += '<span class="fb-thumb-wrap" onclick="event.stopPropagation();fbOpenImage(this.querySelector(\'img\').src)"><img class="fb-thumb" loading="lazy" src="' + url + '" alt="' + fbEsc(a.filename || 'image') + '"></span>';
         } else {
@@ -2187,7 +2187,7 @@ function commRenderItem(post) {
     var html = '<div class="fb-item comm-item" onclick="commOpenDetail(' + Number(post.id) + ')">';
     html += '<div class="fb-author-row">' + xyAvatarHtml(user) + '<div class="fb-author-main"><div class="fb-user-name">' + fbEsc(user.nickname) + '</div><div class="fb-item-meta">' + fbEsc(fbTime(post.createdAt)) + '</div></div></div>';
     html += '<div class="comm-content">' + fbEsc(post.content) + '</div>';
-    html += fbAttHtml(post.attachments, { preview: false });
+    html += fbAttHtml(post.attachments, { preview: false, community: true });
     html += '<div class="fb-votes" style="margin-top:8px;"><button class="fb-vote-btn' + (Number(post.myVote) === 1 ? ' active' : '') + '" onclick="event.stopPropagation();commVote(' + Number(post.id) + ')">' + FB_LIKE_SVG + ' ' + fbT('赞', 'Like') + ' (' + Number(post.likes || 0) + ')</button>';
     html += '<span class="fb-comment-count">' + fbT('评论 ', 'Comments ') + Number(post.commentsCount || 0) + '</span></div></div>';
     return html;
@@ -2197,7 +2197,7 @@ function commRenderDetail(post) {
     var html = '<button class="fb-detail-back" onclick="commShowList()">‹ ' + fbT('返回', 'Back') + '</button>';
     html += '<div class="fb-detail-head"><div class="fb-author-row">' + xyAvatarHtml(user) + '<div class="fb-author-main"><div class="fb-user-name">' + fbEsc(user.nickname) + '</div><div class="fb-item-meta">' + fbEsc(fbTime(post.createdAt)) + '</div></div></div></div>';
     html += '<div class="fb-detail-content">' + fbEsc(post.content) + '</div>';
-    html += fbAttHtml(post.attachments, { preview: true });
+    html += fbAttHtml(post.attachments, { preview: true, community: true });
     html += '<div class="fb-votes"><button class="fb-vote-btn' + (Number(post.myVote) === 1 ? ' active' : '') + '" onclick="commVote(' + Number(post.id) + ')">' + FB_LIKE_SVG + ' ' + fbT('赞', 'Like') + ' (' + Number(post.likes || 0) + ')</button></div>';
     var comments = post.comments || [];
     html += '<div class="fb-comments"><div class="fb-comments-title">' + fbT('评论', 'Comments') + ' (' + comments.length + ')</div>';
