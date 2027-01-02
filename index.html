@@ -10,13 +10,15 @@ body{background-color:#ffffff;color:#333333;min-height:100vh;display:flex;flex-d
 body.dark-mode{background-color:#121212;color:#eeeeee;}
 header{background-color:#ffffff;box-shadow:0 2px 10px rgba(0,0,0,0.05);position:sticky;top:0;z-index:100;transition:background-color .35s ease,box-shadow .35s ease;flex-shrink:0;}
 body.dark-mode header{background-color:#1e1e1e;box-shadow:0 2px 10px rgba(255,255,255,0.05);}
-nav{max-width:none;margin:0 auto;display:flex;justify-content:center;align-items:center;gap:50px;padding:15px 24px 15px 80px;position:relative;}
+nav{max-width:1200px;margin:0 auto;display:flex;justify-content:center;align-items:center;gap:50px;padding:15px 20px;position:relative;}
 nav a{text-decoration:none;color:#666666;font-size:16px;font-weight:500;padding-bottom:5px;border-bottom:3px solid transparent;transition:color 0.3s ease,border-color 0.3s ease;cursor:pointer;white-space:nowrap;}
 body.dark-mode nav a{color:#aaaaaa;}
 nav a:hover{color:#2b9bff;}
 nav a.active{color:#2b9bff;border-bottom:3px solid #2b9bff;}
-.nav-controls{position:absolute;right:24px;display:flex;gap:16px;align-items:center;}
-.nav-avatar-btn{border:none;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;line-height:0;}
+.nav-controls{position:absolute;right:20px;display:flex;gap:20px;align-items:center;}
+.nav-avatar-btn{position:absolute;left:20px;top:50%;transform:translateY(-50%);border:none;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;line-height:1;color:#334155;max-width:190px;}
+body.dark-mode .nav-avatar-btn{color:#e5e7eb;}
+.nav-profile-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px;}
 .nav-avatar-btn .fb-avatar{width:34px;height:34px;}
 
 .custom-select{position:relative;min-width:96px;}
@@ -142,6 +144,8 @@ body.dark-mode .support-title{color:#f7fafc;}
 body.dark-mode .support-plain{color:#a0aec0;}
 .support-link{display:block;margin:18px auto 0;text-align:center;font-size:15px;font-weight:600;color:#63b3ed;cursor:pointer;text-decoration:underline;text-underline-offset:4px;}
 .support-link:active{opacity:.6;}
+.support-links{display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap;margin-top:18px;}
+.support-links .support-link{margin:0;}
 .support-foot{font-size:12px;color:#718096;margin-top:26px;text-align:center;transition:color .35s ease;}
 body.dark-mode .support-foot{color:#a0aec0;}
 /* 18 岁确认弹框（照搬启动器 supportGate） */
@@ -320,6 +324,7 @@ main{align-items:flex-start;padding:12px;}
 nav{flex-wrap:wrap;justify-content:center;gap:2px 4px;padding:6px 10px 8px;}
 nav a{font-size:13px;padding:6px 8px;flex-shrink:0;}
 .nav-controls{position:static;order:-1;flex:1 0 100%;justify-content:flex-end;margin:0 0 2px;gap:8px;}
+.nav-avatar-btn{left:10px;top:10px;transform:none;max-width:140px;}
 .custom-select{min-width:78px;}
 .select-box{padding:5px 9px;font-size:12px;}
 .intro-container{gap:22px;padding:16px 0 30px;}
@@ -349,6 +354,8 @@ main{padding:10px;}
 nav{padding:6px 6px 8px;gap:2px 2px;}
 nav a{font-size:13px;padding:6px 9px;}
 .nav-controls{gap:6px;margin-bottom:4px;}
+.nav-avatar-btn{max-width:105px;gap:5px;}
+.nav-profile-name{max-width:64px;font-size:12px;}
 .intro-container{flex-direction:column;text-align:center;gap:16px;padding:14px 4px 26px;}
 .intro-icon{width:112px;height:112px;}
 .intro-text h1{font-size:23px;margin-bottom:10px;}
@@ -413,6 +420,7 @@ body.dark-mode .fb-comments-title{color:#fff;}
 .fb-comment-body{font-size:13.5px;line-height:1.65;color:#334155;white-space:pre-wrap;word-break:break-word;margin-top:2px;}
 body.dark-mode .fb-comment-body{color:#cbd5e1;}
 .fb-comment-box{display:flex;gap:10px;align-items:flex-end;margin-top:12px;}
+.fb-comment-box .fb-btn{flex-shrink:0;white-space:nowrap;}
 .fb-comment-input{min-height:58px;resize:vertical;}
 .fb-comment-count{font-size:12px;color:#94a3b8;align-self:center;}
 .fb-logbox{width:100%;border:1px solid #d7e2ee;border-radius:10px;overflow:hidden;background:#fff;}
@@ -445,6 +453,9 @@ body.dark-mode .fb-upload-clear{background:#3a3a3a;color:#ddd;}
 .fb-cs .select-box{padding:9px 11px;font-size:13px;}
 .fb-cs .select-box span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .fb-cs .select-dropdown{position:static;margin-top:5px;box-shadow:none;border-radius:9px;}
+.fb-cs .select-dropdown{position:absolute;top:calc(100% + 5px);margin-top:0;box-shadow:0 6px 18px rgba(0,0,0,.1);border-radius:6px;}
+.fb-cs-disabled{opacity:.55;pointer-events:none;}
+.fb-cs-disabled .select-box{cursor:not-allowed;}
 @media (max-width:760px){.fb-form-grid{grid-template-columns:1fr;gap:0;}.fb-cs-row{flex-direction:column;}}
 .fb-page .fb-detail{background:#f9fbfd;border:1px solid #e6eef7;border-radius:14px;padding:16px;margin-top:8px;}
 body.dark-mode .fb-page .fb-detail{background:#1b1b1b;border-color:#333;}
@@ -481,6 +492,7 @@ body.dark-mode .comm-content{color:#e5e7eb;}
 
 <header>
 <nav>
+<button class="nav-avatar-btn" id="navProfileBtn" onclick="openProfileModal()" title="设置名字和头像"><span class="fb-avatar fb-avatar-default">?</span><span class="nav-profile-name" id="navProfileName">设置名字</span></button>
 <a class="active" onclick="switchTab(event,'intro')" data-zh="介绍" data-en="Intro">介绍</a>
 <a onclick="switchTab(event,'download')" data-zh="下载" data-en="Download">下载</a>
 <a onclick="switchTab(event,'feedback')" data-zh="联系方式" data-en="Contact">联系方式</a>
@@ -488,7 +500,6 @@ body.dark-mode .comm-content{color:#e5e7eb;}
 <a onclick="switchTab(event,'community')" data-zh="社区" data-en="Community">社区</a>
 <a onclick="switchTab(event,'support')" data-zh="支持我们" data-en="Support Us">支持我们</a>
 <div class="nav-controls">
-<button class="nav-avatar-btn" id="navProfileBtn" onclick="openProfileModal()" title="设置名字和头像"><span class="fb-avatar fb-avatar-default">?</span></button>
 <div class="custom-select">
 <div class="select-box" id="themeBox" onclick="toggleDropdown(event,'themeDropdown')">
 <span id="themeLabel">跟随系统</span>
@@ -552,7 +563,7 @@ body.dark-mode .comm-content{color:#e5e7eb;}
 </div>
 <div class="platform-name">iOS</div>
 <div class="platform-desc" data-zh="适用于 iPhone 与 iPad" data-en="For iPhone and iPad">适用于 iPhone 与 iPad</div>
-<button class="platform-btn available" onclick="openDownload('ios')" data-zh="立即下载" data-en="Download">立即下载</button>
+<button class="platform-btn developing" onclick="openDownload('ios')" data-zh="重写中" data-en="Rewriting">重写中</button>
 </div>
 
 <div class="platform-card">
@@ -646,7 +657,10 @@ body.dark-mode .comm-content{color:#e5e7eb;}
 <div class="support-wrap">
 <div class="support-title" data-zh="XYCL启动器" data-en="XYCL Launcher">XYCL启动器</div>
 <div class="support-plain" data-zh="XYCL启动器完全免费，没有任何广告和付费功能。如果它帮到了你，欢迎前往爱发电支持作者。" data-en="XYCL Launcher is completely free with no ads or paid features. If it helps you, you can support the author on Afdian.">XYCL启动器完全免费，没有任何广告和付费功能。如果它帮到了你，欢迎前往爱发电支持作者。</div>
+<div class="support-links">
 <div class="support-link" onclick="openAfdian()" data-zh="前往爱发电" data-en="Open Afdian">前往爱发电</div>
+<div class="support-link" onclick="openUniFans()" data-zh="前往UniFans" data-en="Open UniFans">前往UniFans</div>
+</div>
 <div class="support-foot" data-zh="感谢每一位使用 XYCL启动器的玩家" data-en="Thanks to every player using XYCL Launcher">感谢每一位使用 XYCL启动器的玩家</div>
 </div>
 </div>
@@ -654,6 +668,16 @@ body.dark-mode .comm-content{color:#e5e7eb;}
 
 
 
+
+<div class="modal-mask" id="supportRegionModal" onclick="maskClose(event,'supportRegionModal')">
+<div class="modal-box region">
+<button class="modal-x" onclick="closeModal('supportRegionModal')" aria-label="close">&times;</button>
+<div class="region-cn"><b>警告：</b><span id="webSupportRegionCn"></span></div>
+<div class="region-sep"></div>
+<div class="region-en"><b>Warning: </b><span id="webSupportRegionEn"></span></div>
+<div class="modal-foot"><button class="btn-primary" onclick="confirmSupportRegion()">确定</button></div>
+</div>
+</div>
 
 <div class="modal-mask" id="dlModal" onclick="maskClose(event,'dlModal')">
 <div class="modal-box">
@@ -762,15 +786,15 @@ body.dark-mode .comm-content{color:#e5e7eb;}
 <div class="fb-form-grid">
 <div class="fb-form-left">
 <div class="fb-cs-row">
-<div class="custom-select fb-cs" id="fbCatBox" onclick="toggleDropdown(event,'fbCatDropdown')">
-<div class="select-box"><span id="fbCatLabel">请选择反馈类型</span><span class="arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="custom-select fb-cs" id="fbCatBox">
+<div class="select-box" onclick="toggleDropdown(event,'fbCatDropdown')"><span id="fbCatLabel">请选择反馈类型</span><span class="arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
 <div class="select-dropdown" id="fbCatDropdown">
 <div class="select-item" data-cat="bug" onclick="fbSelectCategory('bug')">Bug类型反馈</div>
 <div class="select-item" data-cat="suggestion" onclick="fbSelectCategory('suggestion')">意见类型反馈</div>
 </div>
 </div>
-<div class="custom-select fb-cs" id="fbOptBox" onclick="fbToggleOptionDropdown(event)">
-<div class="select-box"><span id="fbOptLabel">请先选择反馈类型</span><span class="arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
+<div class="custom-select fb-cs fb-cs-disabled" id="fbOptBox">
+<div class="select-box" onclick="fbToggleOptionDropdown(event)"><span id="fbOptLabel">请先选择反馈类型</span><span class="arrow"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></span></div>
 <div class="select-dropdown" id="fbOptDropdown"></div>
 </div>
 </div>
@@ -814,7 +838,6 @@ body.dark-mode .comm-content{color:#e5e7eb;}
 <label class="fb-label" for="profileNick" data-zh="名字（1-20字）" data-en="Name (1-20 chars)">名字（1-20字）</label>
 <input class="fb-input" id="profileNick" maxlength="20" data-zh-ph="输入名字" data-en-ph="Enter name" placeholder="输入名字" oninput="xyRenderProfilePreview()">
 </div>
-<div class="profile-hint" data-zh="点击左侧头像可更换；名字和头像会在问题反馈和社区中对所有人公开显示。" data-en="Tap the avatar to change it. Your name and avatar are public in Feedback and Community.">点击左侧头像可更换；名字和头像会在问题反馈和社区中对所有人公开显示。</div>
 </div>
 </div>
 <input type="file" id="profileAvatarInput" class="fb-hidden-file" accept="image/jpeg,image/png,image/webp" onchange="profileOnAvatarPick()">
@@ -1013,6 +1036,7 @@ function saveCachedVersions(all) {
     } catch (err) {}
 }
 const AFDIAN_URL = 'https://afdian.com/a/xylauncher';
+UNIFANS_URL = 'https://app.unifans.io/c/xycllauncher';
 
 const I18N = {
     zh: {
@@ -1175,7 +1199,7 @@ document.addEventListener('keydown', function(e) {
 const PLATFORM_NAME = { ios: 'iOS', windows: 'Windows', macos: 'macOS', linux: 'Linux' };
 
 function openDownload(platform) {
-    if (platform === 'android' || platform === 'ios') {
+    if (platform === 'android') {
         selectedPlatform = platform;
         applyPlatformVersions(platform);
         resetDlChoices();
@@ -1183,11 +1207,10 @@ function openDownload(platform) {
         return;
     }
     const name = PLATFORM_NAME[platform] || platform;
-    document.getElementById('warnTitle').textContent = name + ' · ' + T('warnTitle');
-    document.getElementById('warnText').textContent = (currentLang === 'zh')
+    playSound('error.mp4');
+    showToast((currentLang === 'zh')
         ? name + ' 版本正在研发中，敬请期待。'
-        : name + ' version is under development. Stay tuned.';
-    openModal('warnModal');
+        : name + ' version is under development. Stay tuned.', 'error');
 }
 
 function selectVersion(ver) {
@@ -1491,9 +1514,27 @@ function confirmSupportGate() {
     closeModal('supportGate');
 }
 
-function openAfdian() {
-    try { window.open(AFDIAN_URL, '_blank'); } catch (e) {}
+var SUPPORT_REGION_TARGET = 'afdian';
+var SUPPORT_REGION_TEXT = {
+    afdian: { cn: '如果你现在所处位置非中国大陆，请前往「UniFans」支持作者，否则无法进行支付。', en: 'If you are not in mainland China, please support the author on UniFans instead, or payment may not be possible.' },
+    unifans: { cn: '如果你现在所处位置在中国大陆，请前往「爱发电」支持作者，否则无法进行支付。', en: 'If you are in mainland China, please support the author on Afdian instead, or payment may not be possible.' }
+};
+function openSupportRegion(kind) {
+    SUPPORT_REGION_TARGET = kind === 'unifans' ? 'unifans' : 'afdian';
+    var t = SUPPORT_REGION_TEXT[SUPPORT_REGION_TARGET];
+    var cn = document.getElementById('webSupportRegionCn');
+    var en = document.getElementById('webSupportRegionEn');
+    if (cn) cn.textContent = t.cn;
+    if (en) en.textContent = t.en;
+    openModal('supportRegionModal');
 }
+function confirmSupportRegion() {
+    var url = SUPPORT_REGION_TARGET === 'unifans' ? UNIFANS_URL : AFDIAN_URL;
+    closeModal('supportRegionModal');
+    try { window.open(url, '_blank'); } catch (e) {}
+}
+function openAfdian() { openSupportRegion('afdian'); }
+function openUniFans() { openSupportRegion('unifans'); }
 
 function playSound(fileName) {
     const audio = soundCache[fileName];
@@ -1535,11 +1576,13 @@ const REASON_TEXT = { 1: '多次发布无用信息', 2: '发布色情内容' };
 let xyFeedbackItems = [];
 let xyFeedbackLoaded = false;
 let xyFeedbackLoading = false;
+let xyFeedbackReloadPending = false;
 let xyFeedbackError = '';
 let xyFeedbackDetailId = 0;
 let xyCommunityPosts = [];
 let xyCommunityLoaded = false;
 let xyCommunityLoading = false;
+let xyCommunityReloadPending = false;
 let xyCommunityError = '';
 let xyCommunityDetailId = 0;
 let xyProfile = { nickname: '', avatar: '' };
@@ -1600,7 +1643,9 @@ function xyProfileChipHtml() {
 function xyUpdateProfileUi() {
     var el = document.getElementById('navProfileBtn');
     if (el) {
-        el.innerHTML = xyProfile.nickname ? xyAvatarHtml(xyProfile) : '<span class="fb-avatar fb-avatar-default">?</span>';
+        var avatar = xyProfile.nickname ? xyAvatarHtml(xyProfile) : '<span class="fb-avatar fb-avatar-default">?</span>';
+        var name = xyProfile.nickname || fbT('设置名字', 'Set name');
+        el.innerHTML = avatar + '<span class="nav-profile-name">' + fbEsc(name) + '</span>';
         el.title = xyProfile.nickname || fbT('设置名字和头像', 'Set name and avatar');
     }
 }
@@ -1706,6 +1751,7 @@ async function saveProfile() {
     var nickname = nickEl ? nickEl.value.trim() : '';
     if (nickname.length < 1 || nickname.length > 20) { if (msg) { msg.style.color = '#dc2626'; msg.textContent = fbT('名字需为 1-20 个字', 'Name must be 1-20 characters'); } return; }
     var btn = document.getElementById('profileSaveBtn');
+    playSound('click.mp4');
     if (btn) btn.disabled = true;
     try {
         var res = await fetch(FEEDBACK_API + '/api/profile', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device: fbDeviceId(), nickname: nickname, avatar: xyProfileAvatarTemp || '' }) });
@@ -1713,7 +1759,7 @@ async function saveProfile() {
         if (!data || !data.ok) { if (xyShowApiError(data)) return; throw new Error((data && data.error) || fbT('保存失败', 'Save failed')); }
         xySaveLocalProfile({ nickname: nickname, avatar: data.profile ? data.profile.avatar : (xyProfileAvatarTemp || '') });
         closeModal('profileModal');
-        showToast(fbT('名字和头像已保存', 'Name and avatar saved'), 'complete');
+        showToast(fbT('已保存', 'Saved'), 'complete');
         var cb = xyProfileAfterSave; xyProfileAfterSave = null;
         if (cb) cb();
         else { loadFeedbackWall(true); loadCommunity(true); }
@@ -1818,7 +1864,15 @@ function renderFeedbackList() {
     }
     if (xyFeedbackDetailId && d) {
         var item = xyFeedbackItems.filter(function (x) { return Number(x.id) === Number(xyFeedbackDetailId); })[0];
-        if (item) { d.innerHTML = fbRenderDetail(item); fbLoadLogPreviews(d); }
+        if (item) {
+            var oldInput = document.getElementById('fbCommentInput');
+            var keepVal = oldInput ? oldInput.value : '';
+            var keepFocus = oldInput && document.activeElement === oldInput;
+            d.innerHTML = fbRenderDetail(item);
+            var newInput = document.getElementById('fbCommentInput');
+            if (newInput && keepVal) { newInput.value = keepVal; if (keepFocus) newInput.focus(); }
+            fbLoadLogPreviews(d);
+        }
         else { xyFeedbackDetailId = 0; d.style.display = 'none'; if (box) box.style.display = ''; }
     }
 }
@@ -1832,7 +1886,7 @@ function fbShowList() {
     renderFeedbackList();
 }
 function loadFeedbackWall(force) {
-    if (xyFeedbackLoading) return;
+    if (xyFeedbackLoading) { if (force) xyFeedbackReloadPending = true; return; }
     if (xyFeedbackLoaded && !force) { renderFeedbackList(); return; }
     xyFeedbackLoading = true;
     if (!xyFeedbackLoaded) { xyFeedbackError = ''; renderFeedbackList(); }
@@ -1849,7 +1903,7 @@ function loadFeedbackWall(force) {
             xyFeedbackError = fbT('反馈列表加载失败，请稍后重试', 'Failed to load feedback, please try again later.');
             renderFeedbackList();
         }
-    }).finally(function () { xyFeedbackLoading = false; });
+    }).finally(function () { xyFeedbackLoading = false; if (xyFeedbackReloadPending) { xyFeedbackReloadPending = false; loadFeedbackWall(true); } });
 }
 function fbApplyLang() {
     fbUpdateFormLabels();
@@ -1888,6 +1942,8 @@ function fbSelectCategory(cat) {
 function fbRebuildOptions() {
     var sel = document.getElementById('fbOptDropdown');
     if (!sel) return;
+    var box = document.getElementById('fbOptBox');
+    if (box) box.classList.toggle('fb-cs-disabled', !fbSelectedCat);
     if (fbSelectedCat === 'bug') {
         var opts = [['official_bug', fbT('官网Bug反馈', 'Website Bug')], ['android_bug', fbT('安卓端Bug反馈', 'Android Bug')]];
         sel.innerHTML = opts.map(function (o) { return '<div class="select-item' + (fbSelectedOpt === o[0] ? ' active' : '') + '" data-opt="' + o[0] + '" onclick="fbSelectOption(\'' + o[0] + '\')">' + fbEsc(o[1]) + '</div>'; }).join('');
@@ -2040,6 +2096,7 @@ async function submitFeedback() {
     if (category === 'bug' && logFile && logFile.size > 1.5 * 1024 * 1024) { if (msg) msg.textContent = fbT('日志文件太大（不能超过 1.5MB）', 'Log file too large (max 1.5MB)'); return; }
     if (!xyProfile.nickname) { xyEnsureProfile(function () { submitFeedback(); }); return; }
     btn.disabled = true;
+    playSound('click.mp4');
     if (msg) { msg.style.color = '#8794a3'; msg.textContent = fbT('正在提交…', 'Submitting…'); }
     try {
         var images = category === 'bug' ? await fbPrepareImages(document.getElementById('fbImageInput')) : [];
@@ -2057,7 +2114,6 @@ async function submitFeedback() {
         if (!data || !data.ok) { if (xyShowApiError(data)) return; throw new Error((data && data.error) || fbT('提交失败', 'Submit failed')); }
         fbResetForm();
         closeModal('fbFormModal');
-        playSound('click.mp4');
         showToast(fbT('您的反馈已提交，预计在7个工作日内回复，工单编号：' + data.ticket, 'Submitted. We will reply within 7 working days. Ticket: ' + data.ticket), 'complete', 6000);
         loadFeedbackWall(true);
     } catch (e) {
@@ -2086,11 +2142,11 @@ async function submitFeedbackComment(feedbackId) {
     var content = ta ? ta.value.trim() : '';
     if (!content) { showToast(fbT('请填写回复内容', 'Please write a reply'), 'warning'); return; }
     if (!xyProfile.nickname) { xyEnsureProfile(function () { submitFeedbackComment(feedbackId); }); return; }
+    playSound('click.mp4');
     try {
         var res = await fetch(FEEDBACK_API + '/api/feedback/comment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ feedbackId: feedbackId, device: fbDeviceId(), content: content }) });
         var data = await res.json();
         if (!data || !data.ok) { if (xyShowApiError(data)) return; throw new Error((data && data.error) || 'comment failed'); }
-        playSound('click.mp4');
         showToast(fbT('回复成功', 'Reply posted'), 'complete');
         loadFeedbackWall(true);
     } catch (e) {
@@ -2109,7 +2165,7 @@ function xyOnCommunityTab() {
     xyCheckBan();
 }
 function loadCommunity(force) {
-    if (xyCommunityLoading) return;
+    if (xyCommunityLoading) { if (force) xyCommunityReloadPending = true; return; }
     if (xyCommunityLoaded && !force) { renderCommunity(); return; }
     xyCommunityLoading = true;
     if (!xyCommunityLoaded) { xyCommunityError = ''; renderCommunity(); }
@@ -2124,7 +2180,7 @@ function loadCommunity(force) {
             xyCommunityError = fbT('社区加载失败，请稍后重试', 'Failed to load community, please try again later.');
             renderCommunity();
         }
-    }).finally(function () { xyCommunityLoading = false; });
+    }).finally(function () { xyCommunityLoading = false; if (xyCommunityReloadPending) { xyCommunityReloadPending = false; loadCommunity(true); } });
 }
 function commRenderItem(post) {
     var user = post.user || { nickname: '匿名玩家', avatar: '' };
@@ -2149,7 +2205,7 @@ function commRenderDetail(post) {
     comments.forEach(function (c) {
         html += '<div class="fb-comment">' + xyAvatarHtml(c.user) + '<div class="fb-comment-main"><div class="fb-comment-head"><span class="fb-user-name">' + fbEsc((c.user && c.user.nickname) || '匿名玩家') + '</span><span class="fb-comment-time">' + fbEsc(fbTime(c.createdAt)) + '</span></div><div class="fb-comment-body">' + fbEsc(c.content) + '</div></div></div>';
     });
-    html += '<div class="fb-comment-box"><textarea id="commCommentInput" class="fb-textarea fb-comment-input" maxlength="500" placeholder="' + fbT('写下你的评论…', 'Write a comment…') + '"></textarea><button class="fb-btn" onclick="submitCommunityComment(' + Number(post.id) + ')">' + fbT('评论', 'Comment') + '</button></div></div>';
+    html += '<div class="fb-comment-box"><textarea id="commCommentInput" class="fb-textarea fb-comment-input" maxlength="500" placeholder="' + fbT('写下你的评论…', 'Write a comment…') + '"></textarea><button class="fb-btn" onclick="submitCommunityComment(' + Number(post.id) + ')">' + fbT('发表', 'Post') + '</button></div></div>';
     return html;
 }
 function renderCommunity() {
@@ -2166,7 +2222,15 @@ function renderCommunity() {
     else list.innerHTML = xyCommunityPosts.map(commRenderItem).join('');
     if (xyCommunityDetailId && detail) {
         var post = xyCommunityPosts.filter(function (x) { return Number(x.id) === Number(xyCommunityDetailId); })[0];
-        if (post) { detail.innerHTML = commRenderDetail(post); fbLoadLogPreviews(detail); }
+        if (post) {
+            var oldCommInput = document.getElementById('commCommentInput');
+            var keepCommVal = oldCommInput ? oldCommInput.value : '';
+            var keepCommFocus = oldCommInput && document.activeElement === oldCommInput;
+            detail.innerHTML = commRenderDetail(post);
+            var newCommInput = document.getElementById('commCommentInput');
+            if (newCommInput && keepCommVal) { newCommInput.value = keepCommVal; if (keepCommFocus) newCommInput.focus(); }
+            fbLoadLogPreviews(detail);
+        }
         else { xyCommunityDetailId = 0; detail.style.display = 'none'; if (list) list.style.display = ''; }
     }
 }
@@ -2204,6 +2268,7 @@ async function submitCommunityPost() {
     if (!xyProfile.nickname) { xyEnsureProfile(function () { submitCommunityPost(); }); return; }
     var btn = document.getElementById('commPostBtn');
     if (btn) btn.disabled = true;
+    playSound('click.mp4');
     try {
         var images = await fbPrepareImages(document.getElementById('commImageInput'));
         var fd = new FormData();
@@ -2217,7 +2282,6 @@ async function submitCommunityPost() {
         fbClearInput('commImageInput');
         if (msg) msg.textContent = '';
         closeModal('commModal');
-        playSound('click.mp4');
         showToast(fbT('发布成功', 'Posted'), 'complete');
         loadCommunity(true);
     } catch (e) {
@@ -2230,11 +2294,11 @@ async function submitCommunityComment(postId) {
     var content = ta ? ta.value.trim() : '';
     if (!content) { showToast(fbT('请填写评论内容', 'Please write a comment'), 'warning'); return; }
     if (!xyProfile.nickname) { xyEnsureProfile(function () { submitCommunityComment(postId); }); return; }
+    playSound('click.mp4');
     try {
         var res = await fetch(FEEDBACK_API + '/api/community/comment', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ postId: postId, device: fbDeviceId(), content: content }) });
         var data = await res.json();
         if (!data || !data.ok) { if (xyShowApiError(data)) return; throw new Error((data && data.error) || 'comment failed'); }
-        playSound('click.mp4');
         showToast(fbT('评论成功', 'Comment posted'), 'complete');
         loadCommunity(true);
     } catch (e) {
@@ -2256,10 +2320,10 @@ async function commVote(postId) {
 setInterval(function () {
     if (document.hidden) return;
     var issue = document.getElementById('issues');
-    if (issue && issue.classList.contains('active') && !xyFeedbackDetailId) loadFeedbackWall(true);
+    if (issue && issue.classList.contains('active')) loadFeedbackWall(true);
     var comm = document.getElementById('community');
-    if (comm && comm.classList.contains('active') && !xyCommunityDetailId) loadCommunity(true);
-}, 30000);
+    if (comm && comm.classList.contains('active')) loadCommunity(true);
+}, 10000);
 xyLoadLocalProfile();
 xyCheckBan();
 
